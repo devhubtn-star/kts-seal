@@ -125,6 +125,8 @@ input[type=file]{padding:12px}
 .facts div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)} .facts dt{font-weight:700}
 @media (max-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))} .flow li{padding:12px 7px;font-size:clamp(.8rem,3.9vw,1rem)} .facts div{grid-template-columns:1fr}}
 
+.shot{display:block;width:100%;max-width:340px;height:auto;margin-top:12px;border:1px solid var(--line);border-radius:8px}
+
 .intro{margin-top:14px;max-width:62ch}
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:32px}
 .tile{grid-column:span 2;background:var(--mist);border-radius:14px;padding:clamp(20px,2.6vw,32px)}
@@ -213,7 +215,7 @@ footer{background:var(--red);color:#fff;padding-block:28px 92px}
   <button class="ask" type="button" data-why><i aria-hidden="true"></i><span>Why do I need a seal?</span></button>
   <ol class="steps">
     <li><span class="num" aria-hidden="true">1</span><div><h3>Enter your name</h3><p>Copy it from your ARC into the form below.</p></div></li>
-    <li><span class="num" aria-hidden="true">2</span><div><h3>Order your seal</h3><p>Order on <a class="order">Coupang (쿠팡)</a>. Can’t order? Choose “I need help”.</p></div></li>
+    <li><span class="num" aria-hidden="true">2</span><div><h3>Order your seal</h3><p>Order on <a class="order">Coupang (쿠팡)</a>. Can’t order? Choose “I need help”.</p><p><button class="link" type="button" data-how>See how to order, with pictures</button></p></div></li>
     <li><span class="num" aria-hidden="true">3</span><div><h3>Send your receipt</h3><p>Add your receipt and bank details. KTS pays you back.</p></div></li>
     <li><span class="num" aria-hidden="true">4</span><div><h3>Go to your community centre (주민센터)</h3><p>Take your seal, ARC and passport.</p></div></li>
     <li><span class="num" aria-hidden="true">5</span><div><h3>Register your seal</h3><p>It takes about 10 minutes.</p></div></li>
@@ -261,9 +263,10 @@ footer{background:var(--red);color:#fff;padding-block:28px 92px}
       <h3 class="next">What to do next</h3>
       <ol class="todo">
         <li><h3>Check your name</h3><p>We saved <b id="savedName" translate="no"></b>. If a letter is wrong, <button type="button" class="link" id="fix">correct it now</button>.</p></li>
-        <li id="todoSelf"><h3>Order your seal</h3><p>Type this name on Coupang:</p>
+        <li id="todoSelf"><h3>Order your seal</h3><p>Copy this name. Coupang asks for it after you press “Buy now”. Paste it in the box.</p>
           <p class="copy"><b id="copyName" translate="no"></b><button class="btn line" type="button" id="copy">Copy name</button></p>
-          <p><a class="btn order">Open Coupang</a></p>
+          <p><button class="link" type="button" data-how>See how to order, with pictures</button></p>
+          <p style="margin-top:14px"><a class="btn order">Open Coupang</a></p>
           <p>Can’t order? <button type="button" class="link" id="needHelp">I need help, please order it for me</button></p><p class="err" id="help-e" role="alert"></p></li>
         <li id="todoPay"><h3>Send your receipt</h3><p>Add your receipt and bank details. KTS pays you back.</p>
           <p id="payNow" style="margin-top:12px"><button type="button" class="btn" id="addReceipt">Add my receipt</button><br><span class="hint">If the next page does not open, use the link in your email in an Incognito or Private window.</span></p>
@@ -337,6 +340,18 @@ footer{background:var(--red);color:#fff;padding-block:28px 92px}
 </div></section>
 </main>
 
+<dialog id="how" aria-labelledby="howHead">
+  <h2 id="howHead" tabindex="-1">How to order your seal on Coupang</h2>
+  <ol class="todo">
+    <li><h3>Choose this seal</h3><p>Round wooden stamp, 15 mm (화양목15미리), 1 unit. Then press “Buy now”.</p>
+      <img class="shot" src="shop.webp" width="720" height="993" loading="lazy" alt="The seal on Coupang: a round wooden stamp, 15 mm, with the option 화양목15미리 × 1 unit marked in red"></li>
+    <li><h3>Paste your full name</h3><p>Coupang asks for “additional required information”. Paste your name in the box, exactly as on your ARC. Then press “Complete”.</p>
+      <img class="shot" src="checkout.webp" width="720" height="772" loading="lazy" alt="The Coupang checkout page, with the box for your name marked in red"></li>
+    <li><h3>Check, then pay</h3><p>Check every letter of your name before you pay. Keep the receipt, so KTS can pay you back.</p></li>
+  </ol>
+  <div class="send"><a class="btn order">Open Coupang</a> <button class="btn line" type="button" id="howClose">Close</button></div>
+</dialog>
+
 <dialog id="why" aria-labelledby="whyHead">
   <h2 id="whyHead" tabindex="-1">Why do you need a seal?</h2>
   <ol class="todo">
@@ -364,6 +379,15 @@ var TA = {
 "Please get your seal ready, with the seal certificate (인감증명서) from your community centre.": "முத்திரையையும், சமூக சேவை மையத்தில் பெறும் முத்திரைச் சான்றிதழையும் (인감증명서) தயாராக வைத்திருங்கள்.",
 "Your name becomes official": "உங்கள் பெயர் அதிகாரப்பூர்வமாகிறது",
 "Your name will be added to the document as an official Korea Tamil Sangam member.": "கொரிய தமிழ்ச்சங்கத்தின் அதிகாரப்பூர்வ உறுப்பினராக உங்கள் பெயர் ஆவணத்தில் சேர்க்கப்படும்.",
+"See how to order, with pictures": "ஆர்டர் செய்வது எப்படி? படங்களுடன் பாருங்கள்",
+"Copy this name. Coupang asks for it after you press “Buy now”. Paste it in the box.": "இந்தப் பெயரை நகலெடுங்கள். “Buy now” அழுத்திய பிறகு Coupang இதைக் கேட்கும். அங்குள்ள பெட்டியில் ஒட்டுங்கள்.",
+"How to order your seal on Coupang": "Coupang-இல் முத்திரையை ஆர்டர் செய்வது எப்படி?",
+"Choose this seal": "இந்த முத்திரையைத் தேர்வு செய்யுங்கள்",
+"Round wooden stamp, 15 mm (화양목15미리), 1 unit. Then press “Buy now”.": "வட்ட வடிவ மர முத்திரை, 15 மி.மீ. (화양목15미리), 1 எண்ணிக்கை. பிறகு “Buy now” அழுத்துங்கள்.",
+"Paste your full name": "உங்கள் முழுப் பெயரை ஒட்டுங்கள்",
+"Coupang asks for “additional required information”. Paste your name in the box, exactly as on your ARC. Then press “Complete”.": "Coupang “additional required information” என்று கேட்கும். ARC அட்டையில் உள்ளபடியே உங்கள் பெயரைப் பெட்டியில் ஒட்டுங்கள். பிறகு “Complete” அழுத்துங்கள்.",
+"Check, then pay": "சரிபார்த்த பிறகு பணம் செலுத்துங்கள்",
+"Check every letter of your name before you pay. Keep the receipt, so KTS can pay you back.": "பணம் செலுத்தும் முன் பெயரின் ஒவ்வோர் எழுத்தையும் சரிபாருங்கள். ரசீதை வைத்திருங்கள்; KTS உங்களுக்குப் பணத்தைத் திருப்பித் தரும்.",
 "Close": "மூடு",
 "If the next page does not open, use the link in your email in an Incognito or Private window.": "அடுத்த பக்கம் திறக்கவில்லை என்றால், மின்னஞ்சலில் உள்ள லிங்கை Incognito அல்லது Private window-இல் திறக்கவும்.",
 "Read more: dates, how to register, and uses of a seal": "மேலும் படிக்க: முக்கிய நாட்கள், பதிவு செய்யும் முறை, முத்திரையின் பயன்கள்",
@@ -401,7 +425,6 @@ var TA = {
 "Register your seal": "முத்திரையைப் பதிவு செய்யுங்கள்",
 "What to do next": "அடுத்து செய்ய வேண்டியவை",
 "Check your name": "பெயரைச் சரிபாருங்கள்",
-"Type this name on Coupang:": "Coupang-இல் இந்தப் பெயரை எழுதுங்கள்:",
 "Can’t order?": "ஆர்டர் செய்ய முடியவில்லையா?",
 "Use the private link in your email.": "மின்னஞ்சலில் உள்ள உங்கள் தனிப்பட்ட இணைப்பைப் பயன்படுத்துங்கள்.",
 "Not ordered yet? Use the link in your email later.": "இன்னும் ஆர்டர் செய்யவில்லையா? மின்னஞ்சலில் உள்ள இணைப்பைப் பிறகு பயன்படுத்துங்கள்.",
@@ -782,6 +805,9 @@ $('certForm').onsubmit = function (e) {
   }, function (msg) { certBusy(false); fail('cert', msg); });
 };
 document.querySelectorAll('[data-why]').forEach(function (b) { b.onclick = function () { $('why').showModal(); $('why').scrollTop = 0; $('whyHead').focus(); }; });
+document.querySelectorAll('[data-how]').forEach(function (b) { b.onclick = function () { $('how').showModal(); $('how').scrollTop = 0; $('howHead').focus(); }; });
+$('howClose').onclick = function () { $('how').close(); };
+$('how').onclick = function (e) { if (e.target === this) this.close(); };
 // The full explanation (why.html) takes the place of the form page. Nothing typed in the form is lost.
 function showRead(on) {
   $('read').hidden = !on; document.querySelector('main').hidden = on; scrollTo(0, 0);
