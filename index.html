@@ -227,11 +227,8 @@ footer{background:var(--red);color:#fff;padding-block:28px 92px}
     <div class="cols">
       <form id="form" novalidate>
         <p class="hint">Copy your name from your ARC, not your passport. Every letter and space must match.</p>
-        <div class="field"><label for="surname">Surname (Last name)</label>
-          <input class="name" type="text" id="surname" name="surname" autocomplete="family-name" autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="surname-e"><p class="err" id="surname-e"></p>
-          <label class="check"><input type="checkbox" id="noSurname" name="noSurname"><span>My ARC shows only one name</span></label></div>
-        <div class="field" style="margin-top:10px"><label for="given">Given name (First name)</label>
-          <input class="name" type="text" id="given" name="given" autocomplete="given-name" autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="given-e"><p class="err" id="given-e"></p></div>
+        <div class="field"><label for="given">Full name (as on your ARC)</label>
+          <input class="name" type="text" id="given" name="name" autocomplete="name" autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="given-e"><p class="err" id="given-e"></p></div>
         <fieldset class="field choice"><legend>How will you get your seal?</legend>
           <label class="check"><input type="radio" name="order" value="self" id="orderSelf" aria-describedby="order-e"><span>I will order it on Coupang</span></label>
           <label class="check"><input type="radio" name="order" value="ordered" id="orderDone" aria-describedby="order-e"><span>I already ordered it</span></label>
@@ -420,7 +417,6 @@ var TA = {
 "Coupang (쿠팡)": "Coupang (쿠팡)",
 "Enter your name as on your ARC": "ARC அட்டையில் உள்ளபடி உங்கள் பெயர்",
 "Copy your name from your ARC, not your passport. Every letter and space must match.": "பாஸ்போர்ட்டைப் பார்த்து எழுத வேண்டாம். ARC அட்டையில் உள்ள பெயரை, ஒவ்வோர் எழுத்தும் இடைவெளியும் மாறாமல், ஆங்கிலத்தில் எழுதுங்கள்.",
-"My ARC shows only one name": "என் ARC அட்டையில் ஒரே பெயர்தான் உள்ளது",
 "How will you get your seal?": "முத்திரையை எப்படிப் பெறப் போகிறீர்கள்?",
 "I will order it on Coupang": "நானே Coupang-இல் ஆர்டர் செய்கிறேன்",
 "I need help.": "உதவி தேவை.",
@@ -440,7 +436,6 @@ var TA = {
 "Your request was not sent. Check your connection and try again.": "உங்கள் கோரிக்கை அனுப்பப்படவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
 "What if I can’t order on Coupang?": "Coupang-இல் ஆர்டர் செய்ய முடியாவிட்டால்?",
 "Choose “I need help” in the form. We order the seal for you, contact you once it is ready, and send it or give it to you.": "படிவத்தில் “உதவி தேவை” என்பதைத் தேர்வு செய்யுங்கள். நாங்களே ஆர்டர் செய்து, தயாரானதும் தொடர்புகொண்டு, அனுப்பி வைப்போம் அல்லது நேரில் தருவோம்.",
-"Enter your surname (last name), or tick the box if your ARC shows only one name.": "குடும்பப் பெயரை எழுதுங்கள். ARC அட்டையில் ஒரே பெயர் என்றால் கீழே உள்ள பெட்டியைத் தேர்வு செய்யுங்கள்.",
 "Use English letters only, as on your ARC.": "ARC அட்டையில் உள்ளபடி ஆங்கில எழுத்துகளில் மட்டும் எழுதுங்கள்.",
 "KTS pays you back": "KTS பணத்தைத் திருப்பித் தருகிறது",
 "I already ordered it": "ஏற்கெனவே ஆர்டர் செய்துவிட்டேன்",
@@ -475,8 +470,7 @@ var TA = {
 "1": "1", "2": "2", "3": "3", "4": "4",
 "Once you have it, visit your local community service centre (주민센터/동사무소). It takes about 10 minutes.": "முத்திரை கிடைத்ததும் உங்கள் பகுதி சமூக சேவை மையத்துக்குச் (주민센터/동사무소) செல்லுங்கள். சுமார் 10 நிமிடம் ஆகும்.",
 "Enter my name": "என் பெயரைப் பதிவு செய்ய",
-"Surname (Last name)": "குடும்பப் பெயர் (Surname / Last name)",
-"Given name (First name)": "இயற்பெயர் (Given name / First name)",
+"Full name (as on your ARC)": "முழுப் பெயர் (ARC அட்டையில் உள்ளபடி)",
 "Email": "மின்னஞ்சல்",
 "We send your next steps here.": "அடுத்து செய்ய வேண்டியவற்றை இங்கே அனுப்புவோம்.",
 "Phone number": "தொலைபேசி எண்",
@@ -523,7 +517,7 @@ var TA = {
 "Call 1345, the immigration helpline for foreigners in Korea, or ask your community service centre.": "கொரியாவில் வெளிநாட்டவருக்கான குடிவரவு உதவி எண் 1345-ஐ அழையுங்கள். அல்லது உங்கள் சமூக சேவை மையத்தில் கேளுங்கள்.",
 "Thank you for helping KTS take this step.": "KTS-இன் இந்த முயற்சிக்கு உதவியதற்கு நன்றி.",
 "Korea Tamil Sangam (KTS)": "கொரிய தமிழ்ச்சங்கம் (KTS)",
-"Enter your given name (first name).": "இயற்பெயரை எழுதுங்கள்.",
+"Enter your full name, as on your ARC.": "ARC அட்டையில் உள்ளபடி முழுப் பெயரை எழுதுங்கள்.",
 "Choose one.": "ஒன்றைத் தேர்வு செய்யுங்கள்.",
 "Enter an email address like name@example.com.": "name@example.com போன்ற மின்னஞ்சல் முகவரியை எழுதுங்கள்.",
 "Check the number, for example 010-1234-5678.": "எண்ணைச் சரிபாருங்கள். எடுத்துக்காட்டு: 010-1234-5678.",
@@ -605,12 +599,11 @@ function drawSeal(g, r, surname, given) {
 }
 
 function live() {
-  var s = $('noSurname').checked ? '' : $('surname').value, g = $('given').value;
-  drawSeal($('live'), 106, (s + g).trim() ? s : 'YOUR', (s + g).trim() ? g : 'NAME');
+  drawSeal($('live'), 106, '', $('given').value.trim() || 'YOUR NAME');
 }
 function go(id) { $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
-document.querySelector('[data-go]').onclick = function () { go('entry'); $('surname').focus({ preventScroll: true }); };
-$('surname').oninput = $('given').oninput = function () { live(); replay($('live').ownerSVGElement, 'tap'); };
+document.querySelector('[data-go]').onclick = function () { go('entry'); $('given').focus({ preventScroll: true }); };
+$('given').oninput = function () { live(); replay($('live').ownerSVGElement, 'tap'); };
 function replay(el, c) { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); }
 // Stamp the step numbers one by one, the first time they come into view.
 (function () {
@@ -621,7 +614,6 @@ function replay(el, c) { el.classList.remove(c); void el.getBoundingClientRect()
   var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { s.classList.replace('wait', 'go'); o.disconnect(); } }, { threshold: .15 });
   o.observe(s);
 })();
-$('noSurname').onchange = function () { $('surname').disabled = this.checked; tick('surname'); if (this.checked) fail('surname', ''); live(); };
 $('orderSelf').onchange = $('orderDone').onchange = $('orderHelp').onchange = function () { fail('order', ''); };
 var ORDER = 'https://link.coupang.com/a/jOklLPgjMO'; // Coupang link, set in Code.js
 document.querySelectorAll('a.order').forEach(function (a) { a.href = ORDER; a.target = '_blank'; a.rel = 'noopener'; });
@@ -653,8 +645,7 @@ var CITY = /^[A-Za-z][A-Za-z ,.'\-]*$/;
 function check(f) {
   var bad = [], t = function (id, msg) { if (fail(id, msg)) bad.push(id === 'order' ? 'orderSelf' : id); };
   var nm = function (v, what) { return !v ? 'Enter ' + what + '.' : NAME.test(v) ? '' : 'Use English letters only, as on your ARC.'; };
-  t('surname', f.noSurname ? '' : nm(f.surname, 'your surname (last name), or tick the box if your ARC shows only one name'));
-  t('given', nm(f.given, 'your given name (first name)'));
+  t('given', nm(f.given, 'your full name, as on your ARC'));
   t('order', f.how ? '' : 'Choose one.');
   t('email', /^[A-Za-z0-9._%+'\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(f.email) ? '' : 'Enter an email address like name@example.com.');
   var d = f.phone.replace(/\D/g, '');
@@ -666,7 +657,7 @@ function check(f) {
   return !bad.length;
 }
 // A green tick once a field is filled in correctly.
-var GOOD = { region: /./, city: CITY, surname: NAME, given: NAME, email: /^[A-Za-z0-9._%+'\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/, phone: /^\+?[\d\s\-()]{8,}$/ };
+var GOOD = { region: /./, city: CITY, given: NAME, email: /^[A-Za-z0-9._%+'\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/, phone: /^\+?[\d\s\-()]{8,}$/ };
 function tick(id) { $(id).classList.toggle('ok', !$(id).disabled && GOOD[id].test($(id).value.trim())); }
 Object.keys(GOOD).forEach(function (id) {
   $(id).addEventListener('blur', function () { tick(id); });
@@ -679,7 +670,8 @@ function busy(on) { $('save').disabled = on; $('save').setAttribute('aria-busy',
 $('form').onsubmit = function (e) {
   e.preventDefault();
   var v = function (id) { return $(id).value.trim(); };
-  var f = { surname: v('surname'), given: v('given'), noSurname: $('noSurname').checked, how: $('orderSelf').checked ? 'self' : $('orderDone').checked ? 'ordered' : $('orderHelp').checked ? 'help' : '',
+  var f = { given: v('given'), noSurname: true, // the full name, in one box
+     how: $('orderSelf').checked ? 'self' : $('orderDone').checked ? 'ordered' : $('orderHelp').checked ? 'help' : '',
     email: v('email'), phone: v('phone'), region: v('region'), city: v('city'), website: v('website'), consent: $('consent').checked, was: was, lang: lang };
   $('form-e').textContent = '';
   if (!check(f)) return;
@@ -799,16 +791,16 @@ $('whyMore').onclick = function () { $('why').close(); showRead(true); };
 document.querySelectorAll('[data-form]').forEach(function (b) { b.onclick = function () { showRead(false); go('entry'); }; });
 $('whyClose').onclick = function () { $('why').close(); };
 $('why').onclick = function (e) { if (e.target === this) this.close(); }; // a tap outside the box
-$('whyGo').onclick = function () { $('why').close(); if (!$('formView').hidden) $('surname').focus({ preventScroll: true }); go('entry'); };
+$('whyGo').onclick = function () { $('why').close(); if (!$('formView').hidden) $('given').focus({ preventScroll: true }); go('entry'); };
 $('copy').onclick = function () {
   var range = document.createRange(); range.selectNodeContents($('copyName'));
   var s = getSelection(); s.removeAllRanges(); s.addRange(range); // stays selected, so it can be copied by hand if the browser refuses
   if (document.execCommand('copy')) say($('copy'), 'Copied');
 };
 function reopen(keepName) {
-  if (!keepName) { ['surname', 'given'].forEach(function (i) { $(i).value = ''; }); $('noSurname').checked = $('orderSelf').checked = $('orderDone').checked = $('orderHelp').checked = false; $('surname').disabled = false; tick('surname'); tick('given'); }
+  if (!keepName) { $('given').value = ''; $('orderSelf').checked = $('orderDone').checked = $('orderHelp').checked = false; tick('given'); }
   $('consent').checked = false;
-  $('doneView').hidden = true; $('formView').hidden = false; live(); go('entry'); $('surname').disabled ? $('given').focus({ preventScroll: true }) : $('surname').focus({ preventScroll: true });
+  $('doneView').hidden = true; $('formView').hidden = false; live(); go('entry'); $('given').focus({ preventScroll: true });
 }
 $('another').onclick = function () { was = null; reopen(false); };
 setLang(START === 'ta' ? 'ta' : 'en');
