@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KTS seal registration</title>
+<meta name="description" content="Get your own Korean seal. KTS pays. Enter your name as on your ARC. It takes about two minutes.">
+<meta property="og:title" content="KTS seal registration"><meta property="og:description" content="Get your own Korean seal. KTS pays. Enter your name as on your ARC. It takes about two minutes."><meta property="og:image" content="https://devhubtn-star.github.io/kts-seal/photo.webp"><meta property="og:url" content="https://devhubtn-star.github.io/kts-seal/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,400..800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a5121d;--deep:#7d0b15;--ink:#2b1719;--soft:#6a5557;--mist:#eef3f0;--line:#c3d0ca;--green:#0c5f50;--gold:#f5b82e;--pad:clamp(20px,5vw,64px)}
+*{box-sizing:border-box}
+html{scroll-padding-bottom:96px}
+button,label,input{touch-action:manipulation}
+::selection{background:var(--gold);color:var(--ink)}
+input{caret-color:var(--red)}
+body{margin:0;word-break:keep-all;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 "Anek Tamil","Noto Sans KR",sans-serif}
+h1,h2,h3,p,ol,ul,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1{font-size:clamp(3rem,6.2vw,5.4rem);line-height:.98;font-weight:800;font-stretch:78%;text-wrap:balance;max-width:11ch}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.12;font-weight:750;font-stretch:86%;text-wrap:balance}
+h3{font-size:1.25rem;line-height:1.3;font-weight:700}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding-inline:var(--pad)}
+.band{padding-block:clamp(48px,7vw,88px)}
+.testbar{background:#f5b82e;text-align:center;font-weight:700;padding:8px 16px}
+.logo{display:block;width:clamp(120px,40vw,210px);min-width:0;height:auto;padding-block:16px}
+.lang{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;display:flex;align-items:center;gap:9px;min-height:52px;padding:8px 18px 8px 14px;border:2px solid #fff;border-radius:26px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(43,23,25,.35)}
+.lang:hover{background:var(--green)} .lang svg{width:24px;height:24px;flex:none}
+:lang(ta) h1{font-size:clamp(2.1rem,3.3vw,3.4rem);line-height:1.22;max-width:none}
+:lang(ta) .lead{font-size:1.1rem}
+:lang(ta) h2{font-size:clamp(1.6rem,2.9vw,2.2rem);line-height:1.3}
+.btn{font:inherit;font-weight:700;font-size:1.1rem;min-height:54px;padding:10px 28px;border:2px solid var(--red);border-radius:6px;background:var(--red);color:#fff;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.btn[disabled]{opacity:.65;cursor:progress}
+.btn.line{background:#fff;color:var(--red)} .btn.line:hover{background:var(--mist)}
+
+.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);align-items:stretch}
+.pitch{padding:clamp(36px,4.5vw,72px) clamp(28px,4vw,64px) clamp(36px,4.5vw,72px) max(var(--pad),calc((100vw - 1160px)/2 + var(--pad)));align-self:center}
+.lead{font-size:1.2rem;line-height:1.5;max-width:44ch;margin:20px 0 28px}
+.quick{margin-top:12px}
+.ask{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:14px;padding:6px 18px 6px 8px;border:2px solid currentColor;border-radius:26px;background:none;color:var(--red);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.hero .ask{color:#fff} .ask:hover span{text-decoration:underline;text-underline-offset:3px}
+.ask i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);font-style:normal;font-weight:800;font-size:1.25rem;line-height:1} .ask i::before{content:"?"}
+dialog{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:10px;padding:clamp(22px,4vw,40px);color:var(--ink)} dialog::backdrop{background:rgba(43,23,25,.65)}
+dialog h2{font-size:clamp(1.7rem,4vw,2.2rem)} dialog .send{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero img{display:block;width:100%;height:100%;min-height:clamp(420px,43vw,680px);max-height:760px;object-fit:cover;object-position:82% 50%}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink);font-size:1.25rem;min-height:62px;padding-inline:36px}
+.btn.gold:hover{background:#ffcb52}
+.hero :focus-visible{outline-color:#fff}
+figcaption{color:var(--soft);font-size:.98rem;line-height:1.45}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 36px;margin-top:44px}
+.num{display:grid;place-items:center;width:104px;height:104px;border:7px solid var(--red);border-radius:50%;color:var(--red);font-size:3.6rem;font-weight:800;line-height:1;transform:rotate(-8deg);margin-bottom:22px;filter:url(#ink)}
+.steps h3{font-size:1.4rem;line-height:1.2;font-stretch:88%}
+.steps p{margin-top:8px;max-width:32ch}
+
+.entry{background:var(--mist)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,84px);align-items:start;margin-top:12px}
+.preview{position:sticky;top:28px;text-align:center;background:#fff;padding:30px 24px 24px;border-radius:4px;transform:rotate(1.5deg);box-shadow:0 10px 30px rgba(43,23,25,.13)}
+.preview svg g,.preview svg circle{filter:url(#ink)} .preview svg g g{filter:none}
+.preview svg{width:min(100%,290px);height:auto}
+.field{margin-top:24px}
+.field>label:not(.check),legend{display:block;font-weight:700;font-size:1.1rem;padding:0}
+.hint{color:var(--soft);font-size:1rem;line-height:1.45}
+select,input[type=file],input[type=text],input[type=email],input[type=tel]{width:100%;margin-top:8px;font:inherit;font-size:1.15rem;min-height:54px;padding:10px 14px;border:2px solid #7f918a;border-radius:6px;background:#fff;color:var(--ink)}
+.name{text-transform:uppercase}
+.domains{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.domains button{font:inherit;font-weight:600;min-height:44px;padding:6px 14px;border:2px solid #7f918a;border-radius:22px;background:#fff;color:var(--ink);cursor:pointer}
+.domains button:hover{border-color:var(--red)}
+input:disabled{background:#dfe7e3}
+[aria-invalid=true]{border-color:var(--red)!important}
+.err{color:var(--red);font-weight:700;margin-top:6px} .err:empty{display:none}
+.check{display:flex;gap:12px;align-items:flex-start;padding-block:10px;cursor:pointer}
+.check input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:var(--red)}
+.consent{margin-top:20px}
+.steps a,.link{color:var(--red);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.link{background:none;border:0;padding:0;text-align:left;cursor:pointer}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.copy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:10px 0 14px} .copy b{font-size:1.35rem;overflow-wrap:anywhere} .copy .btn{width:auto;min-height:46px;padding:6px 18px;font-size:1rem}
+.todo .btn{margin-bottom:12px} .copy .btn{margin:0!important}
+.choice .check{background:#fff;border:2px solid #7f918a;border-radius:10px;padding:14px 16px;margin-top:10px}
+.choice .check:hover{border-color:var(--red)} .choice .check:has(:checked){border-color:var(--red);background:#fdf1f1}
+.ok{border-color:var(--green)!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c5f50' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4.5 4.5L19 7'/%3E%3C/svg%3E") no-repeat right 14px center/24px!important;padding-right:48px!important}
+select.ok{background-image:none!important;padding-right:14px!important}
+select{padding-left:10px!important}
+.narrow{max-width:620px} #payHead{margin-bottom:14px} .part{margin-top:32px} .part h3{font-size:1.4rem} .gotit{margin-top:20px;max-width:62ch}
+input[type=file]{padding:12px}
+.trap{position:absolute;left:-9999px}
+.send{margin-top:20px}
+[hidden]{display:none!important}
+
+.done .cols{margin-top:0}
+.done .big{font-size:1.2rem;margin-top:14px;overflow-wrap:anywhere}
+.next{font-size:1.5rem;margin-top:32px} .show{background:#fff;padding:12px 16px;margin-top:8px} .show b{font:700 1.35rem/1.4 "Noto Sans KR",sans-serif}
+.todo{margin-top:4px;counter-reset:n}
+.todo li{counter-increment:n;padding-left:48px;position:relative;margin-top:20px}
+.todo li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;text-align:center;line-height:32px}
+.warn{border:2px solid var(--red);border-radius:6px;background:#fff;padding:12px 16px;margin-top:18px;font-weight:600}
+/* Small responses to what the person does. All of it is off for people who ask for less motion. */
+@media (prefers-reduced-motion:no-preference){
+  .btn,.lang,.domains button,.choice .check,.tile{transition:transform .16s ease-out,background-color .16s,border-color .16s,color .16s}
+  .btn:active,.lang:active,.domains button:active,.choice .check:active{transform:scale(.96)}
+  .check input:checked{animation:pop .25s ease-out} @keyframes pop{50%{transform:scale(1.25)}}
+  .lang svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)} .lang.turn svg{transform:rotate(180deg)}
+  .domains button{animation:drop .2s ease-out} @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+  .tap{animation:tap .18s ease-out} @keyframes tap{40%{transform:scale(.96)}}
+  .shake{animation:shake .3s} @keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+  .btn[aria-busy=true]::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:.6em;vertical-align:-.1em;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite} @keyframes spin{to{transform:rotate(1turn)}}
+  .steps.wait .num{opacity:0} .steps.go .num{animation:stamp .45s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*.16s)}
+  @keyframes stamp{0%{opacity:0;scale:1.7}55%{opacity:1;scale:.94}100%{opacity:1;scale:1}}
+  .tile svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  @media (hover:hover){.btn:hover{transform:translateY(-2px)} .btn:active{transform:scale(.96)} .tile:hover svg{transform:rotate(-7deg) scale(1.08)} .steps li:hover .num{transform:rotate(0) scale(1.05)}}
+  .num{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .pressed{animation:press .5s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes press{0%{transform:scale(1.7) rotate(-14deg);opacity:0}55%{transform:scale(.95) rotate(-6deg);opacity:1}100%{transform:rotate(-6deg)}}
+}
+
+.read{padding-block:24px 72px} .read article{max-width:760px} html[lang=en] .read [lang=ta],html[lang=ta] .read [lang=en]{display:none}
+.read h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.15;max-width:none;margin-top:20px} .read h1:focus{outline:0} .read h2{font-size:1.5rem;line-height:1.3;color:var(--red);margin:36px 0 8px}
+.read .link{min-height:44px} .open{font-size:1.2rem;margin-top:16px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px;counter-reset:f} .flow li{counter-increment:f;background:var(--mist);border-radius:8px;padding:14px;font-weight:700;line-height:1.35} .flow li::before{content:counter(f);display:block;color:var(--red);font-size:1.5rem;font-weight:800} .flow li:nth-child(2){background:var(--gold)} .flow li:nth-child(2)::before{color:var(--ink)}
+.dots{list-style:disc;padding-left:22px} .dots li{margin-top:8px}
+.facts div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)} .facts dt{font-weight:700}
+@media (max-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))} .flow li{padding:12px 7px;font-size:clamp(.8rem,3.9vw,1rem)} .facts div{grid-template-columns:1fr}}
+
+.intro{margin-top:14px;max-width:62ch}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:32px}
+.tile{grid-column:span 2;background:var(--mist);border-radius:14px;padding:clamp(20px,2.6vw,32px)}
+.tile svg{display:block;width:60px;height:60px;margin-bottom:18px;fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tile.say{grid-column:span 4;background:var(--green);color:#fff}
+.tile.time{background:var(--gold);display:flex;flex-direction:column;justify-content:flex-end}
+.time b{font-size:clamp(2rem,3.6vw,3rem);line-height:1.02;font-weight:800;font-stretch:80%;margin-bottom:10px}
+:lang(ta) .time b{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.2}
+.say .ko{font:700 clamp(1.7rem,3.6vw,2.5rem)/1.3 "Noto Sans KR",sans-serif;margin-block:14px;word-break:keep-all}
+.qa{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;border-top:1px solid var(--line)}
+.qa dt{font-weight:700;font-size:1.15rem} .qa dd{margin:4px 0 24px;max-width:62ch}
+footer{background:var(--red);color:#fff;padding-block:28px 92px}
+
+@media (max-width:800px){
+  .hero,.cols,.qa{grid-template-columns:minmax(0,1fr)}
+  .hero img{order:-1;min-height:0;height:auto;aspect-ratio:16/10;object-position:60% 48%} .pitch{padding:22px var(--pad) 32px}
+  .testbar{font-size:.9rem;padding:4px 12px} .logo{width:150px;padding-block:9px}
+  h1{font-size:2.7rem;max-width:none} .lead,:lang(ta) .lead{font-size:1.06rem;margin:12px 0 18px} :lang(ta) h1{font-size:1.8rem}
+  .steps{grid-template-columns:1fr;gap:32px} .steps li{display:grid;grid-template-columns:76px 1fr;gap:20px} .num{width:76px;height:76px;border-width:5px;font-size:2.6rem;margin:0}
+  .preview{position:static;order:-1;display:flex;align-items:center;gap:18px;text-align:left;padding:16px;transform:none} .preview svg{width:128px;flex:none}
+  .done .preview svg{width:170px}
+  .btn{width:100%} .qa{gap:20px}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .tile{grid-column:span 1} .tile.say,.tile.time,.tile.time+.tile{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header class="wrap"><img class="logo" alt="Korea Tamil Sangam" width="412" height="112" src="logo.png"></header>
+<button class="lang" id="lang" type="button" translate="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3.4 3 3.4 16 0 19M12 2.5c-3.4 3-3.4 16 0 19"/></svg><span></span></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 5.6" result="holes"/><feComposite in="d" in2="holes" operator="in"/></filter></svg>
+<div class="wrap read" id="read" hidden>
+<article lang="en">
+<button class="link" type="button" data-form>← Back to the form</button>
+<h1 tabindex="-1">Why are members’ seals needed?</h1>
+<p class="open">To register the new KTS office bearers with the Korean government, we need a document that shows our members agree. Your seal is for that document.</p>
+<ol class="flow"><li>Elected at the general meeting</li><li>Members’ seals</li><li>Documents notarised (공증)</li><li>Government registration</li></ol>
+<h2>What is changing?</h2><p>New KTS office bearers were elected at the general meeting in Osong on October 31, 2026. Their term starts on January 26, 2027.</p>
+<h2>Why does the government need to know?</h2><p>KTS is registered with the Korean government. When the office bearers change, the government record must change too. Only then can the new team formally act in the name of KTS.</p>
+<h2>Why members’ seals?</h2><p>There must be written proof that the members themselves decided this change. The seal you stamp next to your name on the member list (조합원명부) is that proof. The notary (공증인) uses it to check the documents.</p>
+<h2>Why register the seal at a government office?</h2><p>In Korea, a seal (도장) is used like a signature on important documents. Once your seal is registered, a government certificate can confirm that it is really yours.</p>
+<h2>Why by January 10?</h2><p>We can check all the documents together and submit them only after we have the stamped forms. A delay could also delay the new team’s registration.</p>
+<h2>Important dates</h2><dl class="facts"><div><dt>By Thursday, Dec 31, 9 pm</dt><dd>Enter your name on this page.</dd></div><div><dt>Around Tuesday, Jan 5</dt><dd>Have your seal with you. Check that the letters of your name are correct.</dd></div><div><dt>Jan 5 – 8</dt><dd>Register your seal (인감신고) at the community centre (주민센터). It takes about 10 minutes.</dd></div><div><dt>Jan 8 – 9</dt><dd>A coordinator explains the form and marks your answers. Then you stamp your seal next to your name.</dd></div></dl>
+<h2>Who can give a seal?</h2><ul class="dots"><li>Tamils living in Korea, KTS members, and people who have taken part in KTS events.</li><li>Not a member yet? Give your name to your city coordinator and join KTS first.</li></ul>
+<h2>When you go to register</h2><ul class="dots"><li>Go yourself, in person, to the office for your registered address.</li><li>Take your ARC, passport and seal. Your ARC must not be expired.</li><li>The officer records your thumbprint and your seal.</li></ul>
+<h2>Before you stamp</h2><ul class="dots"><li>Giving your seal is your choice. If you have a doubt, ask first. Stamp only after you understand.</li><li>Three things are marked on the form: you attended the meeting (회의출석), you agree with the decision (의결찬성), and you agree to the notarisation (인증촉탁). Only what is true for you should be marked.</li><li>Only people who attended the general meeting in Osong on October 31, 2026 should be marked 회의출석.</li></ul>
+<h2>Keep your seal safe</h2><ul class="dots"><li>The seal stays with you. A registered seal can count the same as your signature, so keep it safe and do not give it to anyone.</li><li>Do not share pictures of your ARC, passport or seal certificate (인감증명서) in group chats.</li></ul>
+<h2>What a seal is useful for in Korea</h2><dl class="facts"><div><dt>Your name in KTS documents</dt><dd>Your name will be on the official KTS member list.</dd></div><div><dt>Buying or selling a car</dt><dd>Ownership transfer papers usually need a seal certificate (인감증명서) or a signature certificate.</dd></div><div><dt>House or land</dt><dd>Used when selling a house or land, and in housing contracts.</dd></div><div><dt>Bank loan</dt><dd>A bank may ask for your seal and its certificate for loan papers.</dd></div><div><dt>Sending someone for you</dt><dd>If you cannot go in person, you can stamp a letter (위임장) that authorises someone you trust.</dd></div><div><dt>Starting a business</dt><dd>Used in the papers for becoming a director of a Korean company.</dd></div><div><dt>Everyday papers</dt><dd>You can stamp forms and contracts that ask for “서명 또는 인” (signature or seal).</dd></div></dl>
+<h2>How to use it</h2><ul class="dots"><li>Once your seal is registered, you can get a seal certificate at community centres (주민센터) in Korea. The fee is 600 won.</li><li>Many places also accept a signature, so a seal is an extra convenience, not a must. Ask what is needed before you go.</li></ul>
+<p class="send"><button class="btn" type="button" data-form>Enter my name</button></p>
+</article>
+<article lang="ta">
+<button class="link" type="button" data-form>← படிவத்துக்குத் திரும்பு</button>
+<h1 tabindex="-1">உறுப்பினர்களின் முத்திரை ஏன் தேவை?</h1>
+<p class="open">சங்கத்தின் புதிய நிர்வாகிகளைக் கொரிய அரசிடம் பதிவு செய்ய, உறுப்பினர்களின் ஒப்புதலைக் காட்டும் ஆவணம் தேவை. அந்த ஆவணத்துக்காகவே உங்கள் முத்திரையைக் கேட்கிறோம்.</p>
+<ol class="flow"><li>பொதுக்குழுவில் தேர்வு</li><li>உறுப்பினர்களின் முத்திரை</li><li>ஆவணச் சான்றளிப்பு (공증)</li><li>அரசுப் பதிவு</li></ol>
+<h2>என்ன மாறுகிறது?</h2><p>2026 அக்டோபர் 31 அன்று ஓசோங்கில் நடந்த பொதுக்குழுக் கூட்டத்தில் சங்கத்தின் புதிய நிர்வாகிகள் தேர்ந்தெடுக்கப்பட்டனர். அவர்களின் பொறுப்புக்காலம் 2027 சனவரி 26 அன்று தொடங்குகிறது.</p>
+<h2>ஏன் அரசுக்குத் தெரிவிக்க வேண்டும்?</h2><p>நமது சங்கம் கொரிய அரசிடம் பதிவு பெற்ற அமைப்பு. எனவே நிர்வாகிகள் மாறும்போது அரசுப் பதிவிலும் அந்த மாற்றத்தைச் செய்ய வேண்டும். அதன் பிறகே புதிய குழு சங்கத்தின் பெயரில் முறையாகச் செயல்பட முடியும்.</p>
+<h2>ஏன் உறுப்பினர்களின் முத்திரை?</h2><p>இந்த மாற்றத்தை உறுப்பினர்களே முடிவு செய்தார்கள் என்பதற்கு ஆவணச் சான்று தேவை. உறுப்பினர் பட்டியலில் (조합원명부) உங்கள் பெயருக்கு அருகில் பதிக்கும் முத்திரையே அந்தச் சான்று. அதைக் கொண்டு சான்றளிப்பு அலுவலர் (공증인) ஆவணங்களைச் சரிபார்ப்பார்.</p>
+<h2>ஏன் முத்திரையை அரசு அலுவலகத்தில் பதிவு செய்ய வேண்டும்?</h2><p>கொரியாவில் முக்கிய ஆவணங்களில் கையொப்பத்துக்கு இணையாக முத்திரை (도장) பயன்படுகிறது. பதிவு செய்த முத்திரை உங்களுடையதுதான் என்பதை அரசுச் சான்றிதழால் உறுதிப்படுத்த முடியும்.</p>
+<h2>ஏன் சனவரி 10-க்குள்?</h2><p>முத்திரை பதித்த படிவம் கிடைத்த பிறகே அனைத்து ஆவணங்களையும் ஒன்றாகச் சரிபார்த்து அரசுக்குச் சமர்ப்பிக்க முடியும். தாமதமானால் புதிய குழுவின் பதிவும் தாமதமாகலாம்.</p>
+<h2>முக்கிய நாட்கள்</h2><dl class="facts"><div><dt>டிச. 31 வியாழன், இரவு 9 மணிக்குள்</dt><dd>இந்தப் பக்கத்தில் உங்கள் பெயரைப் பதிவு செய்யுங்கள்.</dd></div><div><dt>சன. 5 செவ்வாய் அளவில்</dt><dd>முத்திரை உங்கள் கையில் இருக்க வேண்டும். பெயரின் எழுத்துகள் சரியா எனப் பாருங்கள்.</dd></div><div><dt>சன. 5 – 8</dt><dd>அரசு அலுவலகத்தில் (주민센터) முத்திரையைப் பதிவு செய்யுங்கள் (인감신고). சுமார் 10 நிமிடங்கள் ஆகும்.</dd></div><div><dt>சன. 8 – 9</dt><dd>பொறுப்பாளர் படிவத்தை விளக்கி உங்கள் பதில்களைக் குறிப்பார். பின்னர் உங்கள் பெயருக்கு அருகில் முத்திரை பதியுங்கள்.</dd></div></dl>
+<h2>யாரெல்லாம் முத்திரை தரலாம்?</h2><ul class="dots"><li>கொரியாவில் வாழும் தமிழர்கள், சங்க உறுப்பினர்கள், சங்க நிகழ்ச்சிகளில் பங்கேற்றவர்கள்.</li><li>இதுவரை உறுப்பினராக இல்லாதவர்கள், நகரப் பொறுப்பாளரிடம் பெயரைக் கொடுத்து முதலில் சங்கத்தில் இணைய வேண்டும்.</li></ul>
+<h2>பதிவுக்குச் செல்லும்போது</h2><ul class="dots"><li>உங்கள் பதிவு செய்த முகவரிக்கு உரிய அலுவலகத்துக்கு நீங்களே நேரில் செல்ல வேண்டும்.</li><li>அடையாள அட்டை (ARC), கடவுச்சீட்டு, முத்திரை மூன்றையும் கொண்டு செல்லுங்கள். அட்டை காலாவதியாகி இருக்கக் கூடாது.</li><li>அலுவலர் உங்கள் கட்டைவிரல் ரேகையையும் முத்திரையையும் பதிவு செய்வார்.</li></ul>
+<h2>முத்திரை பதிக்கும் முன்</h2><ul class="dots"><li>முத்திரை தருவது உங்கள் விருப்பம். ஐயம் இருந்தால் முதலில் கேளுங்கள்; புரிந்த பிறகு பதியுங்கள்.</li><li>படிவத்தில் மூன்று விவரங்கள் குறிக்கப்படும்: கூட்டத்தில் பங்கேற்றது (회의출석), தீர்மானத்துக்கு ஒப்புதல் (의결찬성), சான்றளிப்புக்கு ஒப்புதல் (인증촉탁). உங்களுக்குப் பொருந்துபவற்றை மட்டுமே குறிக்க வேண்டும்.</li><li>2026 அக்டோபர் 31 ஓசோங் பொதுக்குழுக் கூட்டத்தில் பங்கேற்றவர்களுக்கு மட்டுமே 회의출석 எனக் குறிக்க வேண்டும்.</li></ul>
+<h2>முத்திரையைப் பாதுகாப்பாக வைத்திருங்கள்</h2><ul class="dots"><li>முத்திரை உங்களிடமே இருக்கும். பதிவு செய்த முத்திரை உங்கள் கையொப்பத்துக்கு இணையானதாகக் கருதப்படலாம். பாதுகாப்பாக வைத்திருங்கள்; யாருக்கும் தராதீர்கள்.</li><li>அடையாள அட்டை, கடவுச்சீட்டு, முத்திரைச் சான்றிதழ் (인감증명서) ஆகியவற்றின் படங்களைக் குழுக்களில் பகிராதீர்கள்.</li></ul>
+<h2>கொரியாவில் முத்திரையின் பயன்கள்</h2><dl class="facts"><div><dt>சங்க ஆவணங்களில் பெயர்</dt><dd>சங்கத்தின் அலுவல்முறை உறுப்பினர் பட்டியலில் உங்கள் பெயர் இடம்பெறும்.</dd></div><div><dt>மகிழுந்து விற்பனை, வாங்குதல்</dt><dd>உரிமை மாற்ற ஆவணங்களுக்குப் பொதுவாக முத்திரைச் சான்றிதழோ (인감증명서) கையொப்பச் சான்றிதழோ தேவைப்படும்.</dd></div><div><dt>வீடு, நிலம்</dt><dd>வீடு அல்லது நிலத்தை விற்கும்போதும் வீட்டு ஒப்பந்தங்களிலும் பயன்படும்.</dd></div><div><dt>வங்கிக் கடன்</dt><dd>கடன் ஆவணங்களுக்கு வங்கி உங்கள் முத்திரையையும் சான்றிதழையும் கேட்கலாம்.</dd></div><div><dt>உங்கள் சார்பில் ஒருவரை அனுப்புதல்</dt><dd>நீங்கள் நேரில் செல்ல முடியாதபோது, நம்பிக்கையான ஒருவருக்கு அதிகாரம் அளிக்கும் கடிதத்தில் (위임장) முத்திரை பதிக்கலாம்.</dd></div><div><dt>தொழில் தொடங்குதல்</dt><dd>கொரிய நிறுவனத்தின் இயக்குநராகப் பொறுப்பேற்கும் ஆவணங்களில் பயன்படும்.</dd></div><div><dt>அன்றாட ஆவணங்கள்</dt><dd>“서명 또는 인” (கையொப்பம் அல்லது முத்திரை) எனக் கேட்கும் படிவங்களிலும் ஒப்பந்தங்களிலும் எளிதாகப் பதிக்கலாம்.</dd></div></dl>
+<h2>எப்படிப் பயன்படுத்துவது</h2><ul class="dots"><li>ஒருமுறை பதிவு செய்த பிறகு, கொரியாவில் உள்ள அரசு அலுவலகங்களில் (주민센터) முத்திரைச் சான்றிதழ் பெறலாம். கட்டணம் 600 வோன்.</li><li>பல இடங்களில் கையொப்பத்தையும் ஏற்பார்கள். எனவே முத்திரை ஒரு கூடுதல் வசதி; கட்டாயம் அல்ல. செல்வதற்கு முன் என்ன தேவை எனக் கேட்டுக்கொள்ளுங்கள்.</li></ul>
+<p class="send"><button class="btn" type="button" data-form>என் பெயரைப் பதிவு செய்ய</button></p>
+</article>
+</div>
+
+<main>
+<section class="hero">
+  <div class="pitch">
+    <h1>Get your own Korean seal. KTS pays.</h1>
+    <p class="lead">KTS needs members’ signature seals (도장) for next year’s change of administrative team. Order yours on Coupang and KTS pays the entire cost. Need help? We order it for you.</p>
+    <button class="btn gold" type="button" data-go="entry">Enter my name</button>
+    <p class="quick">It takes about two minutes.</p>
+    <button class="ask" type="button" data-why><i aria-hidden="true"></i><span>Why do I need a seal?</span></button>
+  </div>
+  <img src="photo.webp" width="1400" height="1050" alt="A hand holding a round wooden seal carved with YOUR NAME HERE in mirror writing, beside the red mark it leaves on paper">
+</section>
+
+<section class="band wrap">
+  <h2>What to do, step by step</h2>
+  <button class="ask" type="button" data-why><i aria-hidden="true"></i><span>Why do I need a seal?</span></button>
+  <ol class="steps">
+    <li><span class="num" aria-hidden="true">1</span><div><h3>Enter your name</h3><p>Copy it from your ARC into the form below.</p></div></li>
+    <li><span class="num" aria-hidden="true">2</span><div><h3>Order your seal</h3><p>Order on <a class="order">Coupang (쿠팡)</a>. Can’t order? Choose “I need help”.</p></div></li>
+    <li><span class="num" aria-hidden="true">3</span><div><h3>Send your receipt</h3><p>Add your receipt and bank details. KTS pays you back.</p></div></li>
+    <li><span class="num" aria-hidden="true">4</span><div><h3>Go to your community centre (주민센터)</h3><p>Take your seal, ARC and passport.</p></div></li>
+    <li><span class="num" aria-hidden="true">5</span><div><h3>Register your seal</h3><p>It takes about 10 minutes.</p></div></li>
+    <li><span class="num" aria-hidden="true">6</span><div><h3>Send a copy of your certificate</h3><p>Get a seal certificate (인감증명서) at the same counter and add a photo of it.</p></div></li>
+  </ol>
+</section>
+
+<section class="entry band" id="entry"><div class="wrap">
+  <div id="formView">
+    <h2>Enter your name as on your ARC</h2>
+    <div class="cols">
+      <form id="form" novalidate>
+        <p class="hint">Copy your name from your ARC, not your passport. Every letter and space must match.</p>
+        <div class="field"><label for="surname">Surname (Last name)</label>
+          <input class="name" type="text" id="surname" name="surname" autocomplete="family-name" autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="surname-e"><p class="err" id="surname-e"></p>
+          <label class="check"><input type="checkbox" id="noSurname" name="noSurname"><span>My ARC shows only one name</span></label></div>
+        <div class="field" style="margin-top:10px"><label for="given">Given name (First name)</label>
+          <input class="name" type="text" id="given" name="given" autocomplete="given-name" autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="given-e"><p class="err" id="given-e"></p></div>
+        <fieldset class="field choice"><legend>How will you get your seal?</legend>
+          <label class="check"><input type="radio" name="order" value="self" id="orderSelf" aria-describedby="order-e"><span>I will order it on Coupang</span></label>
+          <label class="check"><input type="radio" name="order" value="ordered" id="orderDone" aria-describedby="order-e"><span>I already ordered it</span></label>
+          <label class="check"><input type="radio" name="order" value="help" id="orderHelp" aria-describedby="order-e"><span><b>I need help.</b> KTS orders it for me and contacts me once it is ready.</span></label>
+          <p class="err" id="order-e"></p>
+        </fieldset>
+        <div class="field"><label for="email">Email</label><p class="hint" id="email-h">We send your next steps here.</p>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="email-h email-e">
+          <div class="domains" id="domains" hidden role="group" aria-label="Email provider" translate="no"><button type="button">@gmail.com</button><button type="button">@naver.com</button><button type="button">@daum.net</button><button type="button">@outlook.com</button></div><p class="err" id="email-e"></p></div>
+        <div class="field"><label for="phone">Phone number</label><p class="hint" id="phone-h">So KTS can reach you about your seal.</p>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="010-0000-0000" aria-describedby="phone-h phone-e"><p class="err" id="phone-e"></p></div>
+        <div class="field"><label for="region">Where do you live in Korea?</label><p class="hint" id="region-h">So your KTS area coordinator can contact you.</p>
+          <select id="region" name="region" autocomplete="off" aria-describedby="region-h region-e"><option value="">Choose your area</option><option value="Seoul">Seoul (서울)</option><option value="Gyeonggi">Gyeonggi (경기)</option><option value="Incheon">Incheon (인천)</option><option value="Busan">Busan (부산)</option><option value="Daegu">Daegu (대구)</option><option value="Daejeon">Daejeon (대전)</option><option value="Gwangju">Gwangju (광주)</option><option value="Ulsan">Ulsan (울산)</option><option value="Sejong">Sejong (세종)</option><option value="Gangwon">Gangwon (강원)</option><option value="Chungbuk">Chungbuk (충북)</option><option value="Chungnam">Chungnam (충남)</option><option value="Jeonbuk">Jeonbuk (전북)</option><option value="Jeonnam">Jeonnam (전남)</option><option value="Gyeongbuk">Gyeongbuk (경북)</option><option value="Gyeongnam">Gyeongnam (경남)</option><option value="Jeju">Jeju (제주)</option></select><p class="err" id="region-e"></p></div>
+        <div class="field" style="margin-top:14px"><label for="city">City or district</label>
+          <input type="text" id="city" name="city" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" placeholder="Suwon" aria-describedby="city-e"><p class="err" id="city-e"></p></div>
+        <div class="trap" aria-hidden="true"><label>Website <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="consent"><label class="check"><input type="checkbox" id="consent" aria-describedby="consent-e"><span>KTS and its area coordinators may use my name, area, email and phone number to arrange and pay for my seal and complete the transition documents.</span></label><p class="err" id="consent-e"></p></div>
+        <div class="send"><button class="btn" id="save">Save my name</button><p class="err" id="form-e" role="alert"></p></div>
+      </form>
+      <figure class="preview"><svg viewBox="-120 -120 240 240" aria-hidden="true"><g transform="rotate(-6)"><circle r="112" fill="none" stroke="#a5121d" stroke-width="8"/><g id="live" translate="no" fill="#a5121d"></g></g></svg>
+        <figcaption>Your name as you type it. This is a sketch, and the finished seal may be laid out differently.</figcaption></figure>
+    </div>
+  </div>
+
+  <div id="doneView" class="done" hidden><div class="cols">
+    <div>
+      <h2 id="doneHead" tabindex="-1">Your name is saved</h2>
+      <p class="big" id="mailOk">We emailed your next steps to <b id="toMail" translate="no"></b>. If you can’t find the email, look in spam.</p>
+      <p class="warn" id="mailBad" hidden>The email could not be sent. Take a screenshot of the steps below.</p>
+      <h3 class="next">What to do next</h3>
+      <ol class="todo">
+        <li><h3>Check your name</h3><p>We saved <b id="savedName" translate="no"></b>. If a letter is wrong, <button type="button" class="link" id="fix">correct it now</button>.</p></li>
+        <li id="todoSelf"><h3>Order your seal</h3><p>Type this name on Coupang:</p>
+          <p class="copy"><b id="copyName" translate="no"></b><button class="btn line" type="button" id="copy">Copy name</button></p>
+          <p><a class="btn order">Open Coupang</a></p>
+          <p>Can’t order? <button type="button" class="link" id="needHelp">I need help, please order it for me</button></p><p class="err" id="help-e" role="alert"></p></li>
+        <li id="todoPay"><h3>Send your receipt</h3><p>Add your receipt and bank details. KTS pays you back.</p>
+          <p id="payNow" style="margin-top:12px"><button type="button" class="btn" id="addReceipt">Add my receipt</button><br><span class="hint">If the next page does not open, use the link in your email in an Incognito or Private window.</span></p>
+          <p id="payMail"><b>Use the private link in your email.</b></p><p id="payLater">Not ordered yet? Use the link in your email later.</p></li>
+        <li id="todoHelp"><h3>Wait for your seal</h3><p>KTS orders it and pays. We contact you when it is ready.</p></li>
+        <li><h3>Go to your community centre (주민센터)</h3><p>Go to the one for the address on your ARC. Take your seal, ARC and passport.</p></li>
+        <li><h3>Register your seal</h3><p>Show this at the counter:</p><p class="show"><b lang="ko" translate="no">인감 등록하러 왔습니다.</b><br>I am here to register my seal.</p></li>
+        <li><h3>Send a copy of your certificate</h3><p>At the same counter, ask for a seal certificate (인감증명서). Then open the link in your email and add a photo of it.</p></li>
+      </ol>
+      </ol>
+      <div class="send" style="margin-top:32px"><button class="btn line" type="button" id="another">Add a family member</button></div>
+    </div>
+    <figure class="preview"><svg id="stamp" viewBox="-120 -120 240 240" aria-hidden="true"><circle r="112" fill="none" stroke="#a5121d" stroke-width="8"/><g id="final" translate="no" fill="#a5121d"></g></svg></figure>
+  </div></div>
+  <div id="payView" hidden>
+    <h2 id="payHead" tabindex="-1">Your receipt and certificate</h2>
+    <p class="hint">For <b id="payWho" translate="no"></b></p>
+    <p class="warn" id="allDone" hidden>Thank you! Your part is done. A KTS coordinator will contact you about your seal and certificate. Until then, keep both safe.</p>
+    <p class="gotit" id="payGot" hidden><b>✓ We have your receipt.</b> <button type="button" class="link" id="payAgain">Send a new one</button></p>
+    <form id="payForm" class="narrow part" novalidate>
+      <h3>Get your money back</h3>
+      <div class="field"><label for="file">Your order receipt</label><p class="hint" id="file-h">A photo, screenshot or PDF that shows the price.</p>
+        <input type="file" id="file" accept="image/*,application/pdf" aria-describedby="file-h file-e"><p class="err" id="file-e"></p></div>
+      <div class="field"><label for="bank">Bank</label>
+        <select id="bank" autocomplete="off" aria-describedby="bank-e"><option value="">Choose your bank</option><option>KB Kookmin</option><option>Shinhan</option><option>Woori</option><option>Hana</option><option>NH NongHyup</option><option>IBK</option><option>KakaoBank</option><option>Toss Bank</option><option>K bank</option><option>Korea Post</option><option>SC First</option><option>iM Bank (Daegu)</option><option>BNK Busan</option><option>BNK Kyongnam</option><option>Gwangju</option><option>Jeonbuk</option><option>Suhyup</option><option>Saemaul (MG)</option><option>Shinhyup (CU)</option><option>Other</option></select><p class="err" id="bank-e"></p></div>
+      <div class="field"><label for="account">Account number</label>
+        <input type="text" id="account" inputmode="numeric" autocomplete="off" maxlength="24" aria-describedby="account-e"><p class="err" id="account-e"></p></div>
+      <div class="field"><label for="holder">Account holder</label><p class="hint" id="holder-h">The name on the bank account, in English letters.</p>
+        <input class="name" type="text" id="holder" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="holder-h holder-e"><p class="err" id="holder-e"></p></div>
+      <div class="consent field"><label class="check"><input type="checkbox" id="payOk" aria-describedby="payOk-e"><span>KTS and its area coordinators may use my receipt and bank details only to pay me back.</span></label><p class="err" id="payOk-e"></p></div>
+      <p class="hint">We never ask for your PIN, password or card number.</p>
+      <div class="send"><button class="btn" id="paySend">Send my receipt</button><p class="err" id="pay-e" role="alert"></p></div>
+    </form>
+    <p class="gotit" id="certGot" hidden><b>✓ We have your certificate copy.</b> <button type="button" class="link" id="certAgain">Send a new one</button></p>
+    <p class="gotit" id="certLater" hidden>After you register your seal, open the link in your email again and add your certificate here. <button type="button" class="link" id="certNow">I have my certificate now</button></p>
+    <form id="certForm" class="narrow part" novalidate>
+      <h3>Add your seal certificate</h3>
+      <div class="field"><label for="cert">Your seal certificate (인감증명서)</label><p class="hint" id="cert-h">A clear photo or PDF. Cover the last 7 digits of your ARC number first.</p>
+        <input type="file" id="cert" accept="image/*,application/pdf" aria-describedby="cert-h cert-e"><p class="err" id="cert-e"></p></div>
+      <div class="consent field"><label class="check"><input type="checkbox" id="certOk" aria-describedby="certOk-e"><span>KTS and its area coordinators may use this copy only for the change of KTS administrative team.</span></label><p class="err" id="certOk-e"></p></div>
+      <div class="send"><button class="btn" id="certSend">Send my certificate</button><p class="err" id="certsend-e" role="alert"></p></div>
+    </form>
+  </div>
+  <p class="warn" id="badLink" hidden>This private link does not work. Open the link in your latest email from KTS, or fill in the form again to get a new email.</p>
+</div></section>
+
+<section class="band wrap">
+  <h2>Registering your seal</h2>
+  <p class="intro">Go in person to the community service centre for the address on your ARC. Staff check your identity and record your thumbprint with the seal’s mark.</p>
+  <div class="bento">
+    <div class="tile say"><p>Show this at the counter</p><p class="ko" lang="ko" translate="no">인감 등록하러 왔습니다.</p><p>“I am here to register my seal.”<br>Say it: in-gam deung-nok-ha-reo wat-seum-ni-da</p></div>
+    <div class="tile time"><b>About 10 minutes</b><p>That is all it takes at the centre.</p></div>
+    <div class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 6h16v20c0 4 6 6 6 12H18c0-6 6-8 6-12z"/><path d="M14 38h36v10H14zM10 57h44"/></svg><h3>Your seal</h3><p>The one carved with your name.</p></div>
+    <div class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="13" width="54" height="38" rx="5"/><circle cx="21" cy="28" r="5.5"/><path d="M12 43c1-10 17-10 18 0M38 25h14M38 33h14M38 41h8"/></svg><h3>Your ARC</h3><p>It must not be expired.</p></div>
+    <div class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="5" width="38" height="54" rx="5"/><circle cx="32" cy="27" r="10"/><path d="M22 27h20M32 17c-6 6-6 14 0 20M32 17c6 6 6 14 0 20M23 48h18"/></svg><h3>Your passport</h3><p>Also in date.</p></div>
+  </div>
+</section>
+
+<section class="wrap"><div class="qa band">
+  <h2>Before you ask</h2>
+  <dl>
+    <dt>Who pays for the seal?</dt><dd>KTS covers the entire cost. If you order it yourself, add your receipt and bank details on this page and a coordinator pays you back. If KTS orders it, you pay nothing.</dd>
+    <dt>I already ordered my seal. How do I send the receipt?</dt><dd>Fill in the form, choose “I already ordered it”, and save. Then add your receipt and bank details.</dd>
+    <dt>What if I can’t order on Coupang?</dt><dd>Choose “I need help” in the form. We order the seal for you, contact you once it is ready, and send it or give it to you.</dd>
+    <dt>Can I use it for myself?</dt><dd>Yes. You can use the seal for your own documents in Korea.</dd>
+    <dt>Why must the name match exactly?</dt><dd>The centre compares the seal with your ARC. If the letters differ, they may refuse to register it.</dd>
+    <dt>I already put my name in the Google Sheet. Do I do this again?</dt><dd>Yes, please. Enter the same name with your email. We update your entry and send you the next steps.</dd>
+    <dt>How should I look after it?</dt><dd>Keep it as safe as your passport. Once registered, it can sign official documents for you.</dd>
+    <dt>Who can I ask about registering as a foreigner?</dt><dd>Call 1345, the immigration helpline for foreigners in Korea, or ask your community service centre.</dd>
+  </dl>
+</div></section>
+</main>
+
+<dialog id="why" aria-labelledby="whyHead">
+  <h2 id="whyHead" tabindex="-1">Why do you need a seal?</h2>
+  <ol class="todo">
+    <li><h3>KTS is changing its administration</h3><p>We held the meeting for this on October 31, 2026, during the Korea Tamil Sangam Tamil art, literature and cultural meet.</p></li>
+    <li><h3>We are registering the change with the Korean government</h3><p>They ask for a seal with every signature, including the signatures of KTS members.</p></li>
+    <li><h3>So we need your seal and its certificate</h3><p>Please get your seal ready, with the seal certificate (인감증명서) from your community centre.</p></li>
+    <li><h3>Your name becomes official</h3><p>Your name will be added to the document as an official Korea Tamil Sangam member.</p></li>
+  </ol>
+  <p style="margin-top:22px"><button class="link" type="button" id="whyMore">Read more: dates, how to register, and uses of a seal</button></p>
+  <div class="send"><button class="btn" type="button" id="whyGo">Enter my name</button> <button class="btn line" type="button" id="whyClose">Close</button></div>
+</dialog>
+<footer><div class="wrap"><p>Thank you for helping KTS take this step.</p><p><b>Korea Tamil Sangam (KTS)</b></p></div></footer>
+
+<script>
+// Tamil for every piece of English on the page. Keep each key identical to the English in index.html.
+var TA = {
+"5": "5",
+"Why do I need a seal?": "எனக்கு ஏன் முத்திரை தேவை?",
+"Why do you need a seal?": "உங்களுக்கு ஏன் முத்திரை தேவை?",
+"KTS is changing its administration": "KTS நிர்வாகம் மாறுகிறது",
+"We held the meeting for this on October 31, 2026, during the Korea Tamil Sangam Tamil art, literature and cultural meet.": "கொரிய தமிழ்ச்சங்கத்தின் தமிழ்க் கலை, இலக்கிய, பண்பாட்டுச் சந்திப்பின்போது, 2026 அக்டோபர் 31 அன்று இதற்கான கூட்டத்தை நடத்தினோம்.",
+"We are registering the change with the Korean government": "இந்த மாற்றத்தைக் கொரிய அரசிடம் பதிவு செய்கிறோம்",
+"They ask for a seal with every signature, including the signatures of KTS members.": "KTS உறுப்பினர்களின் கையொப்பங்கள் உட்பட, ஒவ்வொரு கையொப்பத்துடனும் முத்திரை வேண்டும் என்று கேட்கிறார்கள்.",
+"So we need your seal and its certificate": "அதனால் உங்கள் முத்திரையும் சான்றிதழும் தேவை",
+"Please get your seal ready, with the seal certificate (인감증명서) from your community centre.": "முத்திரையையும், சமூக சேவை மையத்தில் பெறும் முத்திரைச் சான்றிதழையும் (인감증명서) தயாராக வைத்திருங்கள்.",
+"Your name becomes official": "உங்கள் பெயர் அதிகாரப்பூர்வமாகிறது",
+"Your name will be added to the document as an official Korea Tamil Sangam member.": "கொரிய தமிழ்ச்சங்கத்தின் அதிகாரப்பூர்வ உறுப்பினராக உங்கள் பெயர் ஆவணத்தில் சேர்க்கப்படும்.",
+"Close": "மூடு",
+"If the next page does not open, use the link in your email in an Incognito or Private window.": "அடுத்த பக்கம் திறக்கவில்லை என்றால், மின்னஞ்சலில் உள்ள லிங்கை Incognito அல்லது Private window-இல் திறக்கவும்.",
+"Read more: dates, how to register, and uses of a seal": "மேலும் படிக்க: முக்கிய நாட்கள், பதிவு செய்யும் முறை, முத்திரையின் பயன்கள்",
+"6": "6",
+"It takes about 10 minutes.": "சுமார் 10 நிமிடம் ஆகும்.",
+"Send a copy of your certificate": "சான்றிதழின் நகலை அனுப்புங்கள்",
+"Get a seal certificate (인감증명서) at the same counter and add a photo of it.": "அதே இடத்தில் முத்திரைச் சான்றிதழ் (인감증명서) பெற்று, அதன் புகைப்படத்தைச் சேர்க்கவும்.",
+"At the same counter, ask for a seal certificate (인감증명서). Then open the link in your email and add a photo of it.": "அதே இடத்தில் முத்திரைச் சான்றிதழ் (인감증명서) கேளுங்கள். பிறகு மின்னஞ்சலில் உள்ள இணைப்பைத் திறந்து, அதன் புகைப்படத்தைச் சேர்க்கவும்.",
+"Your receipt and certificate": "உங்கள் ரசீதும் சான்றிதழும்",
+"Thank you! Your part is done. A KTS coordinator will contact you about your seal and certificate. Until then, keep both safe.": "நன்றி! உங்கள் பணி முடிந்தது. முத்திரை, சான்றிதழ் குறித்து KTS ஒருங்கிணைப்பாளர் உங்களைத் தொடர்புகொள்வார். அதுவரை இரண்டையும் பத்திரமாக வைத்திருங்கள்.",
+"✓ We have your receipt.": "✓ உங்கள் ரசீது கிடைத்தது.",
+"Send a new one": "புதியதை அனுப்ப",
+"✓ We have your certificate copy.": "✓ உங்கள் சான்றிதழ் நகல் கிடைத்தது.",
+"Add your seal certificate": "முத்திரைச் சான்றிதழைச் சேர்க்கவும்",
+"Your seal certificate (인감증명서)": "முத்திரைச் சான்றிதழ் (인감증명서)",
+"A clear photo or PDF. Cover the last 7 digits of your ARC number first.": "தெளிவான புகைப்படம் அல்லது PDF. முதலில் ARC எண்ணின் கடைசி 7 இலக்கங்களை மறைத்துவிடுங்கள்.",
+"KTS and its area coordinators may use this copy only for the change of KTS administrative team.": "KTS நிர்வாகக் குழு மாற்றத்துக்கு மட்டுமே இந்த நகலை KTS-உம் அதன் பகுதி ஒருங்கிணைப்பாளர்களும் பயன்படுத்தலாம்.",
+"Send my certificate": "சான்றிதழை அனுப்பு",
+"After you register your seal, open the link in your email again and add your certificate here.": "முத்திரையைப் பதிவு செய்த பிறகு, மின்னஞ்சலில் உள்ள இணைப்பை மீண்டும் திறந்து, சான்றிதழை இங்கே சேர்க்கவும்.",
+"I have my certificate now": "என்னிடம் சான்றிதழ் இப்போதே உள்ளது",
+"Add a photo or PDF.": "புகைப்படம் அல்லது PDF சேர்க்கவும்.",
+"Tick this box so KTS can use the copy.": "KTS இந்த நகலைப் பயன்படுத்த, இந்தப் பெட்டியைத் தேர்வு செய்யுங்கள்.",
+"Your certificate was not sent. Check your connection and try again.": "சான்றிதழ் அனுப்பப்படவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
+"We could not read this picture. Try a screenshot of it.": "இந்தப் படத்தைத் திறக்க முடியவில்லை. ஸ்கிரீன்ஷாட்டை முயலுங்கள்.",
+"What to do, step by step": "செய்ய வேண்டியவை, படிப்படியாக",
+"Enter your name": "பெயரை எழுதுங்கள்",
+"Copy it from your ARC into the form below.": "ARC அட்டையில் உள்ளதைப் பார்த்து, கீழே உள்ள படிவத்தில் எழுதுங்கள்.",
+"Order your seal": "முத்திரையை ஆர்டர் செய்யுங்கள்",
+"Order on": "ஆர்டர் செய்யும் இடம்:",
+". Can’t order? Choose “I need help”.": ". முடியவில்லையா? “உதவி தேவை” என்பதைத் தேர்வு செய்யுங்கள்.",
+"Send your receipt": "ரசீதை அனுப்புங்கள்",
+"Add your receipt and bank details. KTS pays you back.": "ரசீதையும் வங்கி விவரங்களையும் சேர்க்கவும். KTS பணத்தைத் திருப்பித் தரும்.",
+"Go to your community centre (주민센터)": "சமூக சேவை மையத்துக்குச் செல்லுங்கள் (주민센터)",
+"Take your seal, ARC and passport.": "முத்திரை, ARC அட்டை, பாஸ்போர்ட் எடுத்துச் செல்லுங்கள்.",
+"Register your seal": "முத்திரையைப் பதிவு செய்யுங்கள்",
+"What to do next": "அடுத்து செய்ய வேண்டியவை",
+"Check your name": "பெயரைச் சரிபாருங்கள்",
+"Type this name on Coupang:": "Coupang-இல் இந்தப் பெயரை எழுதுங்கள்:",
+"Can’t order?": "ஆர்டர் செய்ய முடியவில்லையா?",
+"Use the private link in your email.": "மின்னஞ்சலில் உள்ள உங்கள் தனிப்பட்ட இணைப்பைப் பயன்படுத்துங்கள்.",
+"Not ordered yet? Use the link in your email later.": "இன்னும் ஆர்டர் செய்யவில்லையா? மின்னஞ்சலில் உள்ள இணைப்பைப் பிறகு பயன்படுத்துங்கள்.",
+"Wait for your seal": "முத்திரைக்காகக் காத்திருங்கள்",
+"KTS orders it and pays. We contact you when it is ready.": "KTS ஆர்டர் செய்து பணம் தரும். தயாரானதும் உங்களைத் தொடர்புகொள்வோம்.",
+"Go to the one for the address on your ARC. Take your seal, ARC and passport.": "ARC அட்டையில் உள்ள முகவரிக்கு உரிய மையத்துக்குச் செல்லுங்கள். முத்திரை, ARC அட்டை, பாஸ்போர்ட் எடுத்துச் செல்லுங்கள்.",
+"Show this at the counter:": "அலுவலகத்தில் இதைக் காட்டுங்கள்:",
+"I am here to register my seal.": "என் முத்திரையைப் பதிவு செய்ய வந்துள்ளேன்.",
+"Test page. Entries go to a test sheet, not to KTS.": "சோதனைப் பக்கம். இங்கே பதிவு செய்பவை சோதனைத் தாளுக்கே செல்லும், KTS-க்கு அல்ல.",
+"Get your own Korean seal. KTS pays.": "உங்கள் பெயரில் கொரிய முத்திரை. செலவை KTS ஏற்கும்.",
+"It takes about two minutes.": "சுமார் இரண்டு நிமிடம் ஆகும்.",
+"KTS needs members’ signature seals (도장) for next year’s change of administrative team. Order yours on Coupang and KTS pays the entire cost. Need help? We order it for you.": "அடுத்த ஆண்டு KTS நிர்வாகக் குழு மாறுவதால் உறுப்பினர்களின் கையொப்ப முத்திரைகள் (도장) தேவை. Coupang-இல் ஆர்டர் செய்யுங்கள், செலவை KTS ஏற்கும். முடியாவிட்டால் நாங்களே ஆர்டர் செய்கிறோம்.",
+"Coupang (쿠팡)": "Coupang (쿠팡)",
+"Enter your name as on your ARC": "ARC அட்டையில் உள்ளபடி உங்கள் பெயர்",
+"Copy your name from your ARC, not your passport. Every letter and space must match.": "பாஸ்போர்ட்டைப் பார்த்து எழுத வேண்டாம். ARC அட்டையில் உள்ள பெயரை, ஒவ்வோர் எழுத்தும் இடைவெளியும் மாறாமல், ஆங்கிலத்தில் எழுதுங்கள்.",
+"My ARC shows only one name": "என் ARC அட்டையில் ஒரே பெயர்தான் உள்ளது",
+"How will you get your seal?": "முத்திரையை எப்படிப் பெறப் போகிறீர்கள்?",
+"I will order it on Coupang": "நானே Coupang-இல் ஆர்டர் செய்கிறேன்",
+"I need help.": "உதவி தேவை.",
+"KTS orders it for me and contacts me once it is ready.": "KTS எனக்காக ஆர்டர் செய்து, தயாரானதும் தொடர்புகொள்ளும்.",
+"KTS and its area coordinators may use my name, area, email and phone number to arrange and pay for my seal and complete the transition documents.": "என் முத்திரையை ஏற்பாடு செய்து பணம் தரவும், நிர்வாக மாற்ற ஆவணங்களை முடிக்கவும் என் பெயர், வசிக்கும் பகுதி, மின்னஞ்சல், தொலைபேசி எண்ணை KTS-உம் அதன் பகுதி ஒருங்கிணைப்பாளர்களும் பயன்படுத்தலாம்.",
+"Where do you live in Korea?": "கொரியாவில் எங்கே வசிக்கிறீர்கள்?",
+"So your KTS area coordinator can contact you.": "உங்கள் பகுதியின் KTS ஒருங்கிணைப்பாளர் உங்களைத் தொடர்புகொள்ள.",
+"Choose your area": "உங்கள் பகுதியைத் தேர்வு செய்யுங்கள்",
+"Choose your area.": "உங்கள் பகுதியைத் தேர்வு செய்யுங்கள்.",
+"City or district": "நகரம் அல்லது மாவட்டம் (ஆங்கிலத்தில்)",
+"Enter your city or district.": "உங்கள் நகரம் அல்லது மாவட்டத்தை எழுதுங்கள்.",
+"Use English letters only, for example Suwon.": "ஆங்கில எழுத்துகளில் மட்டும் எழுதுங்கள். எடுத்துக்காட்டு: Suwon.",
+"Copy name": "பெயரை நகலெடு",
+"Copied": "நகலெடுக்கப்பட்டது",
+"Open Coupang": "Coupang-ஐத் திற",
+"I need help, please order it for me": "உதவி தேவை, எனக்காக ஆர்டர் செய்யுங்கள்",
+"Your request was not sent. Check your connection and try again.": "உங்கள் கோரிக்கை அனுப்பப்படவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
+"What if I can’t order on Coupang?": "Coupang-இல் ஆர்டர் செய்ய முடியாவிட்டால்?",
+"Choose “I need help” in the form. We order the seal for you, contact you once it is ready, and send it or give it to you.": "படிவத்தில் “உதவி தேவை” என்பதைத் தேர்வு செய்யுங்கள். நாங்களே ஆர்டர் செய்து, தயாரானதும் தொடர்புகொண்டு, அனுப்பி வைப்போம் அல்லது நேரில் தருவோம்.",
+"Enter your surname (last name), or tick the box if your ARC shows only one name.": "குடும்பப் பெயரை எழுதுங்கள். ARC அட்டையில் ஒரே பெயர் என்றால் கீழே உள்ள பெட்டியைத் தேர்வு செய்யுங்கள்.",
+"Use English letters only, as on your ARC.": "ARC அட்டையில் உள்ளபடி ஆங்கில எழுத்துகளில் மட்டும் எழுதுங்கள்.",
+"KTS pays you back": "KTS பணத்தைத் திருப்பித் தருகிறது",
+"I already ordered it": "ஏற்கெனவே ஆர்டர் செய்துவிட்டேன்",
+"Get your money back": "பணத்தைத் திரும்பப் பெறுங்கள்",
+"Add my receipt": "ரசீதைச் சேர்க்க",
+"For": "பெயர்:",
+"Your order receipt": "ஆர்டர் ரசீது",
+"A photo, screenshot or PDF that shows the price.": "விலை தெரியும் புகைப்படம், ஸ்கிரீன்ஷாட் அல்லது PDF.",
+"Bank": "வங்கி",
+"Choose your bank": "வங்கியைத் தேர்வு செய்யுங்கள்",
+"Choose your bank.": "வங்கியைத் தேர்வு செய்யுங்கள்.",
+"Account number": "கணக்கு எண்",
+"Account holder": "கணக்கு வைத்திருப்பவர்",
+"The name on the bank account, in English letters.": "வங்கிக் கணக்கில் உள்ள பெயர், ஆங்கில எழுத்துகளில்.",
+"KTS and its area coordinators may use my receipt and bank details only to pay me back.": "எனக்குப் பணத்தைத் திருப்பித் தர மட்டுமே என் ரசீதையும் வங்கி விவரங்களையும் KTS-உம் அதன் பகுதி ஒருங்கிணைப்பாளர்களும் பயன்படுத்தலாம்.",
+"We never ask for your PIN, password or card number.": "PIN, கடவுச்சொல், கார்டு எண் ஆகியவற்றை நாங்கள் ஒருபோதும் கேட்பதில்லை.",
+"Send my receipt": "ரசீதை அனுப்பு",
+"Sending…": "அனுப்புகிறது…",
+"We have your receipt": "உங்கள் ரசீது கிடைத்தது",
+"This private link does not work. Open the link in your latest email from KTS, or fill in the form again to get a new email.": "இந்தத் தனிப்பட்ட இணைப்பு வேலை செய்யவில்லை. KTS கடைசியாக அனுப்பிய மின்னஞ்சலில் உள்ள இணைப்பைத் திறக்கவும், அல்லது படிவத்தை மீண்டும் நிரப்பிப் புதிய மின்னஞ்சலைப் பெறுங்கள்.",
+"This link does not work. Open the link in your latest email from KTS.": "இந்த இணைப்பு வேலை செய்யவில்லை. KTS கடைசியாக அனுப்பிய மின்னஞ்சலில் உள்ள இணைப்பைத் திறக்கவும்.",
+"Add your receipt as a photo or PDF.": "ரசீதைப் புகைப்படமாகவோ PDF ஆகவோ சேர்க்கவும்.",
+"This file is too large. Use one under 5 MB.": "இந்தக் கோப்பு மிகப் பெரியது. 5 MB-க்குக் குறைவானதைப் பயன்படுத்துங்கள்.",
+"Check the account number.": "கணக்கு எண்ணைச் சரிபாருங்கள்.",
+"Use English letters only for the account holder.": "கணக்கு வைத்திருப்பவர் பெயரை ஆங்கில எழுத்துகளில் மட்டும் எழுதுங்கள்.",
+"Tick this box so KTS can pay you back.": "KTS பணத்தைத் திருப்பித் தர, இந்தப் பெட்டியைத் தேர்வு செய்யுங்கள்.",
+"Too many tries. Try again in an hour.": "பல முறை முயன்றுவிட்டீர்கள். ஒரு மணி நேரம் கழித்து முயலுங்கள்.",
+"Your receipt was not sent. Check your connection and try again.": "ரசீது அனுப்பப்படவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
+"KTS covers the entire cost. If you order it yourself, add your receipt and bank details on this page and a coordinator pays you back. If KTS orders it, you pay nothing.": "முழுச் செலவையும் KTS ஏற்கும். நீங்களே ஆர்டர் செய்தால், ரசீதையும் வங்கி விவரங்களையும் இந்தப் பக்கத்தில் சேர்க்கவும், ஒருங்கிணைப்பாளர் பணத்தைத் திருப்பித் தருவார். KTS ஆர்டர் செய்தால் நீங்கள் எதுவும் செலுத்த வேண்டாம்.",
+"I already ordered my seal. How do I send the receipt?": "ஏற்கெனவே ஆர்டர் செய்துவிட்டேன். ரசீதை எப்படி அனுப்புவது?",
+"Fill in the form, choose “I already ordered it”, and save. Then add your receipt and bank details.": "படிவத்தை நிரப்பி, “ஏற்கெனவே ஆர்டர் செய்துவிட்டேன்” என்பதைத் தேர்வு செய்து சேமியுங்கள். பிறகு ரசீதையும் வங்கி விவரங்களையும் சேர்க்கவும்.",
+"1": "1", "2": "2", "3": "3", "4": "4",
+"Once you have it, visit your local community service centre (주민센터/동사무소). It takes about 10 minutes.": "முத்திரை கிடைத்ததும் உங்கள் பகுதி சமூக சேவை மையத்துக்குச் (주민센터/동사무소) செல்லுங்கள். சுமார் 10 நிமிடம் ஆகும்.",
+"Enter my name": "என் பெயரைப் பதிவு செய்ய",
+"Surname (Last name)": "குடும்பப் பெயர் (Surname / Last name)",
+"Given name (First name)": "இயற்பெயர் (Given name / First name)",
+"Email": "மின்னஞ்சல்",
+"We send your next steps here.": "அடுத்து செய்ய வேண்டியவற்றை இங்கே அனுப்புவோம்.",
+"Phone number": "தொலைபேசி எண்",
+"Enter your phone number.": "தொலைபேசி எண்ணை எழுதுங்கள்.",
+"So KTS can reach you about your seal.": "முத்திரை பற்றி KTS உங்களைத் தொடர்புகொள்ள.",
+"Website": "Website",
+"Save my name": "என் பெயரைச் சேமி",
+"Saving…": "சேமிக்கிறது…",
+"Your name as you type it. This is a sketch, and the finished seal may be laid out differently.": "நீங்கள் தட்டச்சு செய்யும் பெயர். இது ஒரு மாதிரி வரைபடமே. உண்மையான முத்திரையின் அமைப்பு மாறலாம்.",
+"Your name is saved": "உங்கள் பெயர் சேமிக்கப்பட்டது",
+"We emailed your next steps to": "அடுத்து செய்ய வேண்டியவற்றை அனுப்பிய முகவரி:",
+". If you can’t find the email, look in spam.": ". மின்னஞ்சல் தெரியவில்லை என்றால் Spam பகுதியில் பாருங்கள்.",
+"The email could not be sent. Take a screenshot of the steps below.": "மின்னஞ்சலை அனுப்ப முடியவில்லை. கீழே உள்ள படிகளை ஸ்கிரீன்ஷாட் எடுத்துக்கொள்ளுங்கள்.",
+"We saved": "சேமித்த பெயர்:",
+". If a letter is wrong,": ". ஏதாவது எழுத்து தவறாக இருந்தால்,",
+"correct it now": "இப்போதே திருத்துங்கள்",
+".": ".",
+"Add a family member": "குடும்பத்தில் இன்னொருவரைச் சேர்க்க",
+"Registering your seal": "முத்திரையைப் பதிவு செய்தல்",
+"Go in person to the community service centre for the address on your ARC. Staff check your identity and record your thumbprint with the seal’s mark.": "ARC அட்டையில் உள்ள முகவரிக்கு உரிய சமூக சேவை மையத்துக்கு நீங்களே நேரில் செல்லுங்கள். ஊழியர்கள் உங்கள் அடையாளத்தைச் சரிபார்த்து, முத்திரை அச்சுடன் உங்கள் கட்டைவிரல் ரேகையையும் பதிவு செய்வார்கள்.",
+"About 10 minutes": "சுமார் 10 நிமிடம்",
+"That is all it takes at the centre.": "மையத்தில் இவ்வளவு நேரமே ஆகும்.",
+"Your seal": "உங்கள் முத்திரை",
+"The one carved with your name.": "உங்கள் பெயர் செதுக்கிய முத்திரை.",
+"Your ARC": "உங்கள் ARC அட்டை",
+"It must not be expired.": "காலாவதி ஆகியிருக்கக் கூடாது.",
+"Your passport": "உங்கள் பாஸ்போர்ட்",
+"Also in date.": "இதுவும் காலாவதி ஆகியிருக்கக் கூடாது.",
+"Show this at the counter": "அலுவலகத்தில் இதைக் காட்டுங்கள்",
+"인감 등록하러 왔습니다.": "인감 등록하러 왔습니다.",
+"“I am here to register my seal.”": "“என் முத்திரையைப் பதிவு செய்ய வந்துள்ளேன்.”",
+"Say it: in-gam deung-nok-ha-reo wat-seum-ni-da": "உச்சரிப்பு: இன்-கம் துங்-நொக்-ஹா-ரொ வாத்-சும்-நி-தா",
+"Before you ask": "உங்கள் கேள்விகளுக்கு",
+"Who pays for the seal?": "முத்திரைக்கு யார் பணம் தருவது?",
+"Can I use it for myself?": "என் சொந்தத் தேவைக்குப் பயன்படுத்தலாமா?",
+"Yes. You can use the seal for your own documents in Korea.": "ஆம். கொரியாவில் உங்கள் சொந்த ஆவணங்களுக்கும் பயன்படுத்தலாம்.",
+"Why must the name match exactly?": "பெயர் ஏன் அப்படியே பொருந்த வேண்டும்?",
+"The centre compares the seal with your ARC. If the letters differ, they may refuse to register it.": "மையத்தில் முத்திரையை உங்கள் ARC அட்டையுடன் ஒப்பிடுவார்கள். எழுத்துகள் மாறியிருந்தால் பதிவு செய்ய மறுக்கலாம்.",
+"I already put my name in the Google Sheet. Do I do this again?": "Google Sheet-இல் ஏற்கெனவே பெயரை எழுதிவிட்டேன். மீண்டும் செய்ய வேண்டுமா?",
+"Yes, please. Enter the same name with your email. We update your entry and send you the next steps.": "ஆம். அதே பெயரை மின்னஞ்சலுடன் பதிவு செய்யுங்கள். உங்கள் பதிவைப் புதுப்பித்து, அடுத்து செய்ய வேண்டியவற்றை அனுப்புவோம்.",
+"How should I look after it?": "முத்திரையை எப்படிப் பாதுகாப்பது?",
+"Keep it as safe as your passport. Once registered, it can sign official documents for you.": "பாஸ்போர்ட்டைப் போலவே பத்திரமாக வைத்திருங்கள். பதிவு செய்த பிறகு, அது அதிகாரப்பூர்வ ஆவணங்களில் உங்கள் கையொப்பமாகச் செல்லும்.",
+"Who can I ask about registering as a foreigner?": "வெளிநாட்டவர் பதிவு பற்றி யாரிடம் கேட்பது?",
+"Call 1345, the immigration helpline for foreigners in Korea, or ask your community service centre.": "கொரியாவில் வெளிநாட்டவருக்கான குடிவரவு உதவி எண் 1345-ஐ அழையுங்கள். அல்லது உங்கள் சமூக சேவை மையத்தில் கேளுங்கள்.",
+"Thank you for helping KTS take this step.": "KTS-இன் இந்த முயற்சிக்கு உதவியதற்கு நன்றி.",
+"Korea Tamil Sangam (KTS)": "கொரிய தமிழ்ச்சங்கம் (KTS)",
+"Enter your given name (first name).": "இயற்பெயரை எழுதுங்கள்.",
+"Choose one.": "ஒன்றைத் தேர்வு செய்யுங்கள்.",
+"Enter an email address like name@example.com.": "name@example.com போன்ற மின்னஞ்சல் முகவரியை எழுதுங்கள்.",
+"Check the number, for example 010-1234-5678.": "எண்ணைச் சரிபாருங்கள். எடுத்துக்காட்டு: 010-1234-5678.",
+"Tick this box so KTS can use your details for the seal.": "உங்கள் விவரங்களை முத்திரைக்காக KTS பயன்படுத்த, இந்தப் பெட்டியைத் தேர்வு செய்யுங்கள்.",
+"Too many entries from this email address. Try again in an hour.": "இந்த மின்னஞ்சலில் இருந்து அதிகப் பதிவுகள் வந்துள்ளன. ஒரு மணி நேரம் கழித்து முயலுங்கள்.",
+"Your name was not saved. Check your connection and try again.": "உங்கள் பெயர் சேமிக்கப்படவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்."
+};
+</script>
+<script>
+// Sends the form to KTS's Google script without any Google sign-in, so signed-in accounts cannot get in the way.
+var API = 'https://script.google.com/macros/s/AKfycbzXVLVXP1A5l0JbUQLyPE70IWlhcNiAzk5T3WBdXFCqhwudt2Alm9FC3wlEhiq08-HLxA/exec', Q = new URLSearchParams(location.search);
+window.google = { script: { run: {
+  withSuccessHandler: function (s) { return { withFailureHandler: function (f) { return { submitEntry: function (d) {
+    fetch(API, { method: 'POST', body: JSON.stringify(d), credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (r) { r.error ? f({ message: 'Error: ' + r.error }) : s(r); }, function () { f({ message: '' }); });
+  } }; } }; }
+} } };
+</script>
+<script>
+var START = Q.get('lang');
+var $ = function (id) { return document.getElementById(id); };
+
+// English stays in the page. Each text node remembers its English, so either language can be shown at any time.
+var lang = 'en';
+function T(en) { return lang === 'ta' && TA[en] || en; }
+function say(el, en) { el.textContent = T(en); if (el.firstChild) el.firstChild._en = en; }
+function texts() {
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), out = [], n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentNode.closest('script,style,svg,.lang,.read')) out.push(n);
+  return out;
+}
+function setLang(l) {
+  lang = l; document.documentElement.lang = l;
+  texts().forEach(function (n) {
+    if (!n._en) n._en = n.nodeValue.trim().replace(/\s+/g, ' ');
+    if (TA[n._en]) n.nodeValue = (/^\s/.test(n.nodeValue) ? ' ' : '') + T(n._en) + (/\s$/.test(n.nodeValue) ? ' ' : '');
+  });
+  var other = l === 'ta' ? 'en' : 'ta', b = $('lang');
+  b.lang = other; b.lastChild.textContent = other === 'ta' ? 'தமிழ்' : 'English';
+  b.setAttribute('aria-label', other === 'ta' ? 'தமிழில் காட்டு (தமிழ்)' : 'Show in English');
+}
+$('lang').onclick = function () { this.classList.toggle('turn'); setLang(lang === 'ta' ? 'en' : 'ta'); };
+
+// Surname first, long words split with a hyphen, letters stretched to fill the circle, as on the sample seal.
+function sealLines(surname, given) {
+  var words = (surname + ' ' + given).toUpperCase().replace(/[^A-Z .'\-]/g, '').split(/\s+/).filter(Boolean);
+  for (var max = 8; ; max += 2) {
+    var parts = [];
+    words.forEach(function (w) {
+      while (w.length > max) {
+        // break where a syllable starts, nearest the middle: SENTHIL-KUMAR, RAVI-CHANDRAN
+        var mid = Math.min(max - 1, Math.ceil(w.length / 2)), cut = mid;
+        [0, 1, -1, 2, -2].some(function (d) { var c = mid + d; return c > 1 && c < max && /^[B-DF-GJ-NP-TV-Z]H?[AEIOU]/.test(w.slice(c)) && (cut = c); });
+        parts.push(w.slice(0, cut) + '-'); w = w.slice(cut);
+      }
+      parts.push(w);
+    });
+    var lines = [];
+    parts.forEach(function (p) {
+      var l = lines.length - 1;
+      if (l >= 0 && !/-$/.test(lines[l]) && (lines[l] + ' ' + p).length <= Math.min(max, 7)) lines[l] += ' ' + p; else lines.push(p);
+    });
+    if (lines.length <= 4 || max > 40) return lines;
+  }
+}
+function drawSeal(g, r, surname, given) {
+  g.textContent = '';
+  var lines = sealLines(surname, given), n = lines.length;
+  if (!n) return;
+  var row = Math.min(r * 1.62 / n, r * .62), cap = row * .84;
+  lines.forEach(function (s, i) {
+    var y = (i - (n - 1) / 2) * row, edge = Math.abs(y) + cap / 2;
+    var chord = 2 * Math.sqrt(Math.max(r * r - edge * edge, r * r * .12)) * .94, size = cap / .69;
+    var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', 0); t.setAttribute('y', y + cap / 2); t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('font-size', size); t.setAttribute('font-weight', 700);
+    t.setAttribute('textLength', Math.min(chord, s.length * size * .72)); t.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    t.textContent = s; g.appendChild(t);
+  });
+}
+
+function live() {
+  var s = $('noSurname').checked ? '' : $('surname').value, g = $('given').value;
+  drawSeal($('live'), 106, (s + g).trim() ? s : 'YOUR', (s + g).trim() ? g : 'NAME');
+}
+function go(id) { $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+document.querySelector('[data-go]').onclick = function () { go('entry'); $('surname').focus({ preventScroll: true }); };
+$('surname').oninput = $('given').oninput = function () { live(); replay($('live').ownerSVGElement, 'tap'); };
+function replay(el, c) { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); }
+// Stamp the step numbers one by one, the first time they come into view.
+(function () {
+  var s = document.querySelector('.steps');
+  if (!window.IntersectionObserver) return;
+  s.querySelectorAll('.num').forEach(function (n, i) { n.style.setProperty('--i', i); });
+  s.classList.add('wait');
+  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { s.classList.replace('wait', 'go'); o.disconnect(); } }, { threshold: .15 });
+  o.observe(s);
+})();
+$('noSurname').onchange = function () { $('surname').disabled = this.checked; tick('surname'); if (this.checked) fail('surname', ''); live(); };
+$('orderSelf').onchange = $('orderDone').onchange = $('orderHelp').onchange = function () { fail('order', ''); };
+var ORDER = 'https://link.coupang.com/a/jOklLPgjMO'; // Coupang link, set in Code.js
+document.querySelectorAll('a.order').forEach(function (a) { a.href = ORDER; a.target = '_blank'; a.rel = 'noopener'; });
+live();
+
+function fail(id, msg) {
+  say($(id + '-e'), msg);
+  if ($(id)) { if (msg) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); }
+  return !!msg;
+}
+$('form').addEventListener('input', function (e) { if ($(e.target.id + '-e')) fail(e.target.id, ''); });
+// Once they type @, offer the endings that match so far. Any other address is simply typed on, and the choices go away.
+function suggest() {
+  var v = $('email').value.trim().toLowerCase(), at = v.indexOf('@'), end = v.slice(at), any = false;
+  document.querySelectorAll('#domains button').forEach(function (b) {
+    var on = at > 0 && b.textContent !== end && b.textContent.indexOf(end) === 0;
+    b.hidden = !on; any = any || on;
+  });
+  $('domains').hidden = !any;
+}
+$('domains').onclick = function (e) {
+  if (e.target.tagName !== 'BUTTON') return;
+  $('email').value = $('email').value.trim().split('@')[0] + e.target.textContent;
+  fail('email', ''); $('email').focus(); suggest(); tick('email');
+};
+$('email').addEventListener('input', suggest);
+var NAME = /^[A-Za-z][A-Za-z .'\-]*$/;
+var CITY = /^[A-Za-z][A-Za-z ,.'\-]*$/;
+function check(f) {
+  var bad = [], t = function (id, msg) { if (fail(id, msg)) bad.push(id === 'order' ? 'orderSelf' : id); };
+  var nm = function (v, what) { return !v ? 'Enter ' + what + '.' : NAME.test(v) ? '' : 'Use English letters only, as on your ARC.'; };
+  t('surname', f.noSurname ? '' : nm(f.surname, 'your surname (last name), or tick the box if your ARC shows only one name'));
+  t('given', nm(f.given, 'your given name (first name)'));
+  t('order', f.how ? '' : 'Choose one.');
+  t('email', /^[A-Za-z0-9._%+'\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(f.email) ? '' : 'Enter an email address like name@example.com.');
+  var d = f.phone.replace(/\D/g, '');
+  t('phone', !f.phone ? 'Enter your phone number.' : (/^\+?[\d\s\-()]+$/.test(f.phone) && d.length > 7 && d.length < 16) ? '' : 'Check the number, for example 010-1234-5678.');
+  t('region', f.region ? '' : 'Choose your area.');
+  t('city', !f.city ? 'Enter your city or district.' : CITY.test(f.city) ? '' : 'Use English letters only, for example Suwon.');
+  t('consent', f.consent ? '' : 'Tick this box so KTS can use your details for the seal.');
+  if (bad.length) { $(bad[0]).focus(); replay($(bad[0]).closest('.field,.consent'), 'shake'); }
+  return !bad.length;
+}
+// A green tick once a field is filled in correctly.
+var GOOD = { region: /./, city: CITY, surname: NAME, given: NAME, email: /^[A-Za-z0-9._%+'\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/, phone: /^\+?[\d\s\-()]{8,}$/ };
+function tick(id) { $(id).classList.toggle('ok', !$(id).disabled && GOOD[id].test($(id).value.trim())); }
+Object.keys(GOOD).forEach(function (id) {
+  $(id).addEventListener('blur', function () { tick(id); });
+  $(id).addEventListener('input', function () { $(id).classList.remove('ok'); });
+});
+$('region').addEventListener('change', function () { fail('region', ''); tick('region'); });
+var saved = null, was = null, last = null; // the entry just saved, the one being corrected, and the last form sent
+function busy(on) { $('save').disabled = on; $('save').setAttribute('aria-busy', on); say($('save'), on ? 'Saving…' : 'Save my name'); }
+
+$('form').onsubmit = function (e) {
+  e.preventDefault();
+  var v = function (id) { return $(id).value.trim(); };
+  var f = { surname: v('surname'), given: v('given'), noSurname: $('noSurname').checked, how: $('orderSelf').checked ? 'self' : $('orderDone').checked ? 'ordered' : $('orderHelp').checked ? 'help' : '',
+    email: v('email'), phone: v('phone'), region: v('region'), city: v('city'), website: v('website'), consent: $('consent').checked, was: was, lang: lang };
+  $('form-e').textContent = '';
+  if (!check(f)) return;
+  busy(true); last = f;
+  google.script.run.withSuccessHandler(function (r) { busy(false); showDone(r); }).withFailureHandler(function (err) {
+    busy(false); say($('form-e'), reason(err) || 'Your name was not saved. Check your connection and try again.');
+  }).submitEntry(f);
+};
+function reason(err) { return (err && err.message || '').replace(/^.*?Error:\s*/, ''); }
+function showDone(r) {
+  saved = { given: r.given, surname: r.surname, email: r.email, code: r.code }; was = null;
+  $('toMail').textContent = r.email;
+  $('savedName').textContent = $('copyName').textContent = (r.surname + ' ' + r.given).trim();
+  $('todoSelf').hidden = r.how !== 'self'; $('todoHelp').hidden = r.how !== 'help';
+  $('todoPay').hidden = r.how === 'help';
+  $('payNow').hidden = !r.code; $('payLater').hidden = !r.code || r.how === 'ordered'; $('payMail').hidden = !!r.code; // no code: this entry existed before, so only its email has the link
+  $('help-e').textContent = ''; say($('copy'), 'Copy name');
+  $('mailOk').hidden = !r.emailed; $('mailBad').hidden = r.emailed;
+  drawSeal($('final'), 106, r.surname, r.given);
+  $('formView').hidden = true; $('doneView').hidden = false;
+  $('stamp').classList.remove('pressed'); void $('stamp').getBoundingClientRect(); $('stamp').classList.add('pressed');
+  $('doneHead').focus({ preventScroll: true }); go('entry');
+}
+// Someone who could not order after all: same entry again, now asking KTS to order.
+$('needHelp').onclick = function () {
+  var b = this; b.disabled = true; $('help-e').textContent = '';
+  last = Object.assign({}, last, { how: 'help', was: saved, lang: lang }); $('orderHelp').checked = true;
+  google.script.run.withSuccessHandler(function (r) { b.disabled = false; showDone(r); }).withFailureHandler(function (err) {
+    b.disabled = false; say($('help-e'), reason(err) || 'Your request was not sent. Check your connection and try again.');
+  }).submitEntry(last);
+};
+// ---- Receipt and bank details
+var me = null, redo = {}; // me: what this person has sent so far
+function showPay(m) {
+  me = m; redo = {}; $('payWho').textContent = me.who; drawPay();
+  $('formView').hidden = $('doneView').hidden = $('badLink').hidden = true; $('payView').hidden = false;
+  $('payHead').focus({ preventScroll: true }); go('entry');
+}
+function drawPay() {
+  var pays = me.how !== 'help', wait = pays && !me.receipt && !me.cert && !redo.cert; // the receipt comes first, the certificate after registering
+  $('payForm').hidden = !pays || me.receipt && !redo.pay; $('payGot').hidden = !pays || !me.receipt || !!redo.pay;
+  $('certLater').hidden = !wait; $('certForm').hidden = wait || me.cert && !redo.cert; $('certGot').hidden = !me.cert || !!redo.cert;
+  $('allDone').hidden = !(me.cert && (me.receipt || !pays));
+}
+$('payAgain').onclick = function () { redo.pay = true; drawPay(); };
+$('certAgain').onclick = $('certNow').onclick = function () { redo.cert = true; drawPay(); };
+$('addReceipt').onclick = function () { location.href = API + '?r=' + saved.code + (lang === 'ta' ? '&lang=ta' : ''); return; showPay({ code: saved.code, who: (saved.surname + ' ' + saved.given).trim(), how: 'ordered', receipt: false, cert: false }); };
+// Gives the file as base64: a PDF as it is, a picture made smaller and turned into JPEG.
+function readReceipt(file, ok, bad) {
+  var r = new FileReader(), pdf = file.type === 'application/pdf';
+  if (pdf && file.size > 5e6) return bad('This file is too large. Use one under 5 MB.');
+  r.onerror = function () { bad('We could not read this picture. Try a screenshot of it.'); };
+  r.onload = function () {
+    if (pdf) return ok(r.result.split(',')[1]);
+    var img = new Image();
+    img.onerror = r.onerror;
+    img.onload = function () {
+      var k = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      ok(c.toDataURL('image/jpeg', .85).split(',')[1]);
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+var ACCOUNT = /^(?=(?:\D*\d){8,16}\D*$)[\d\- ]+$/;
+['file', 'bank', 'payOk', 'cert', 'certOk'].forEach(function (i) { $(i).addEventListener('change', function () { fail(i, ''); if (i === 'bank') $(i).classList.toggle('ok', !!this.value); }); });
+['account', 'holder'].forEach(function (i) {
+  $(i).addEventListener('input', function () { fail(i, ''); $(i).classList.remove('ok'); });
+  $(i).addEventListener('blur', function () { $(i).classList.toggle('ok', (i === 'account' ? ACCOUNT : NAME).test($(i).value.trim())); });
+});
+function payBusy(on) { $('paySend').disabled = on; $('paySend').setAttribute('aria-busy', on); say($('paySend'), on ? 'Sending…' : 'Send my receipt'); }
+$('payForm').onsubmit = function (e) {
+  e.preventDefault();
+  var file = $('file').files[0], account = $('account').value.trim(), holder = $('holder').value.trim(), bad = [];
+  var t = function (id, msg) { if (fail(id, msg)) bad.push(id); };
+  t('file', file ? '' : 'Add your receipt as a photo or PDF.');
+  t('bank', $('bank').value ? '' : 'Choose your bank.');
+  t('account', ACCOUNT.test(account) ? '' : 'Check the account number.');
+  t('holder', NAME.test(holder) ? '' : 'Use English letters only for the account holder.');
+  t('payOk', $('payOk').checked ? '' : 'Tick this box so KTS can pay you back.');
+  $('pay-e').textContent = '';
+  if (bad.length) { $(bad[0]).focus(); replay($(bad[0]).closest('.field'), 'shake'); return; }
+  payBusy(true);
+  readReceipt(file, function (b64) {
+    google.script.run.withSuccessHandler(function (r) {
+      payBusy(false); $('payForm').reset(); ['bank', 'account', 'holder'].forEach(function (i) { $(i).classList.remove('ok'); });
+      showPay(Object.assign({}, me, { receipt: true, cert: r.cert }));
+    }).withFailureHandler(function (err) {
+      payBusy(false); say($('pay-e'), reason(err) || 'Your receipt was not sent. Check your connection and try again.');
+    }).submitReceipt({ code: me.code, file: b64, bank: $('bank').value, account: account, holder: holder, consent: true, lang: lang });
+  }, function (msg) { payBusy(false); fail('file', msg); });
+};
+function certBusy(on) { $('certSend').disabled = on; $('certSend').setAttribute('aria-busy', on); say($('certSend'), on ? 'Sending…' : 'Send my certificate'); }
+$('certForm').onsubmit = function (e) {
+  e.preventDefault();
+  var file = $('cert').files[0], a = fail('cert', file ? '' : 'Add a photo or PDF.'), b = fail('certOk', $('certOk').checked ? '' : 'Tick this box so KTS can use the copy.');
+  $('certsend-e').textContent = '';
+  if (a || b) { $(a ? 'cert' : 'certOk').focus(); replay($(a ? 'cert' : 'certOk').closest('.field'), 'shake'); return; }
+  certBusy(true);
+  readReceipt(file, function (b64) {
+    google.script.run.withSuccessHandler(function (r) {
+      certBusy(false); $('certForm').reset(); showPay(Object.assign({}, me, { cert: true, receipt: r.receipt }));
+    }).withFailureHandler(function (err) {
+      certBusy(false); say($('certsend-e'), reason(err) || 'Your certificate was not sent. Check your connection and try again.');
+    }).submitCertificate({ code: me.code, file: b64, consent: true, lang: lang });
+  }, function (msg) { certBusy(false); fail('cert', msg); });
+};
+document.querySelectorAll('[data-why]').forEach(function (b) { b.onclick = function () { $('why').showModal(); $('why').scrollTop = 0; $('whyHead').focus(); }; });
+// The full explanation (why.html) takes the place of the form page. Nothing typed in the form is lost.
+function showRead(on) {
+  $('read').hidden = !on; document.querySelector('main').hidden = on; scrollTo(0, 0);
+  if (on) document.querySelector('#read article[lang=' + lang + '] h1').focus({ preventScroll: true });
+}
+$('whyMore').onclick = function () { $('why').close(); showRead(true); };
+document.querySelectorAll('[data-form]').forEach(function (b) { b.onclick = function () { showRead(false); go('entry'); }; });
+$('whyClose').onclick = function () { $('why').close(); };
+$('why').onclick = function (e) { if (e.target === this) this.close(); }; // a tap outside the box
+$('whyGo').onclick = function () { $('why').close(); if (!$('formView').hidden) $('surname').focus({ preventScroll: true }); go('entry'); };
+$('copy').onclick = function () {
+  var range = document.createRange(); range.selectNodeContents($('copyName'));
+  var s = getSelection(); s.removeAllRanges(); s.addRange(range); // stays selected, so it can be copied by hand if the browser refuses
+  if (document.execCommand('copy')) say($('copy'), 'Copied');
+};
+function reopen(keepName) {
+  if (!keepName) { ['surname', 'given'].forEach(function (i) { $(i).value = ''; }); $('noSurname').checked = $('orderSelf').checked = $('orderDone').checked = $('orderHelp').checked = false; $('surname').disabled = false; tick('surname'); tick('given'); }
+  $('consent').checked = false;
+  $('doneView').hidden = true; $('formView').hidden = false; live(); go('entry'); $('surname').disabled ? $('given').focus({ preventScroll: true }) : $('surname').focus({ preventScroll: true });
+}
+$('another').onclick = function () { was = null; reopen(false); };
+setLang(START === 'ta' ? 'ta' : 'en');
+if (Q.get('page') === 'why') showRead(true);
+if (me) showPay(me);
+if ('') { $('badLink').hidden = false; go('badLink'); }
+$('fix').onclick = function () { was = saved; reopen(true); };
+</script>
+</body>
+</html>
